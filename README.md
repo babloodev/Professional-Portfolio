@@ -38,7 +38,7 @@ Showcasing real-world, delivered applications across Development and Testing dom
 | **EngineerOnRoad**     | MERN Stack          | Service marketplace for hiring engineers.         | [Live Demo](http://engineeronroad.com/)                   |
 | **Egunas LMS**         | React, WebRTC       | EdTech platform with Live Classes.                | [Live Demo](https://egunas.com/)                          |
 | **GenAI Chatbot**      | OpenAI, RAG, Python | Enterprise chatbot with custom KB.                | [GitHub](https://github.com/bablooqa)                     |
-| **LinkedIn AI Tool**   | Chrome Ext, Ollama  | Local LLM browser extension for networking.       | [GitHub](https://github.com/bablooqa)                     |
+| **LinkedIn AI Tool**   | Chrome Ext, LLM APIs | Summarizes LinkedIn posts and drafts replies.    | [GitHub](https://github.com/bablooqa)                     |
 
 #### 🧪 **Automated & Tested (QA)**
 - **E-commerce Automation Suite**: 500+ Selenium/Java tests.
@@ -68,8 +68,8 @@ Showcasing real-world, delivered applications across Development and Testing dom
 
 1. **Clone the repo**
    ```bash
-   git clone https://github.com/bablooqa/Professional-QA-Portfolio.git
-   cd Professional-QA-Portfolio
+   git clone https://github.com/babloodev/Professional-Portfolio.git
+   cd Professional-Portfolio
    ```
 
 2. **Install dependencies**
@@ -94,8 +94,8 @@ Showcasing real-world, delivered applications across Development and Testing dom
 I am available for **Remote, Hybrid, and Freelance** roles globally.
 
 - **Email**: [bablooshahcse@gmail.com](mailto:bablooshahcse@gmail.com)
-- **LinkedIn**: [linkedin.com/in/qababloo](https://linkedin.com/in/qababloo)
-- **GitHub**: [github.com/bablooqa](https://github.com/bablooqa)
+- **LinkedIn**: [linkedin.com/in/bablooai](https://www.linkedin.com/in/bablooai)
+- **GitHub**: [github.com/babloodev](https://github.com/babloodev)
 - **WhatsApp**: [+91-7888632265](https://wa.me/917888632265)
 
 ---

@@ -100,8 +100,8 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
     const driveLink = formData.get("drive_link") as string;
     const details = textareaRef.current?.value || "";
 
-    // Honeypot: real visitors never see or tick this box; bots that fill every field do.
-    if (formData.get("botcheck")) {
+    // Honeypot: real visitors never see this field; form-filling bots put text in it.
+    if (String(formData.get("botcheck") ?? "").trim() !== "") {
       setIsSubmitting(false);
       return;
     }
@@ -399,8 +399,9 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                     className="space-y-6 flex-1 flex flex-col"
                   >
                     <input
-                      type="checkbox"
+                      type="text"
                       name="botcheck"
+                      defaultValue=""
                       className="hidden"
                       tabIndex={-1}
                       autoComplete="off"

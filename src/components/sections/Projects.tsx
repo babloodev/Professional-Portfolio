@@ -30,11 +30,10 @@ export function Projects() {
         </motion.div>
 
         <div className="flex justify-center mb-12">
-          <div role="tablist" aria-label="Project type" className="bg-secondary/50 p-1.5 rounded-full inline-flex border border-border/50 backdrop-blur-sm">
+          <div role="group" aria-label="Filter projects by type" className="bg-secondary/50 p-1.5 rounded-full inline-flex border border-border/50 backdrop-blur-sm">
             <button
               type="button"
-              role="tab"
-              aria-selected={activeTab === "dev"}
+              aria-pressed={activeTab === "dev"}
               onClick={() => setActiveTab("dev")}
               className={cn(
                 "px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
@@ -47,8 +46,7 @@ export function Projects() {
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={activeTab === "test"}
+              aria-pressed={activeTab === "test"}
               onClick={() => setActiveTab("test")}
               className={cn(
                 "px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
