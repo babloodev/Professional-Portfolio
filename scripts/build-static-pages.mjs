@@ -81,6 +81,8 @@ ul.list{padding-left:20px;margin:8px 0}ul.list li{margin:6px 0}
 footer{max-width:860px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 .theme{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
 @media (max-width:520px){.hide-sm{display:none}}
+.bar>.row{flex-wrap:nowrap}
+@media (max-width:374px){.bar{gap:8px;padding:10px}.brand{gap:6px}.brand svg{width:28px;height:28px}.wordmark{font-size:15px;letter-spacing:.03em}.bar .btn{padding:9px 12px}.bar>.row{gap:6px}}
 `;
 
 const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M18 32L46 22M18 32L49 42" stroke="url(#g)" stroke-width="1.6" stroke-linecap="round" opacity=".55" fill="none"/><path d="M18 12H36a10 10 0 0 1 0 20H18M18 32H39a10 10 0 0 1 0 20H18M18 12V52" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="url(#g)"><circle cx="18" cy="12" r="3.6"/><circle cx="18" cy="32" r="3.6"/><circle cx="18" cy="52" r="3.6"/><circle cx="46" cy="22" r="3.6"/><circle cx="49" cy="42" r="3.6"/></g></svg>`;
