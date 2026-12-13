@@ -5,11 +5,12 @@ import { cn } from "@/lib/utils";
 
 export function Experience() {
   // Source: resume v2 (Dec 2026), which Babloo confirmed as the reference on 2026-12-13.
-  // Only results the resume states are shown.
+  // Only results the resume states are shown. Employer names: only the one already on the
+  // live site (Intelligaia) is shown; the current employer stays generic until Babloo approves.
   const experiences = [
     {
       title: "GenAI Engineer · Full-Stack Developer · QA Automation",
-      company: "DigiHelp IT Services LLP · Remote, India",
+      company: "IT services company · Remote, India",
       period: "Jul 2022 - Present",
       description:
         "Build LLM-powered applications, RAG knowledge assistants and support chatbots, backend APIs and admin dashboards, and keep them reliable with UI/API test automation and AI-output testing.",
@@ -23,7 +24,7 @@ export function Experience() {
     },
     {
       title: "Full-Stack Developer (MERN) · QA Automation",
-      company: "Intelligaia · Mohali, India (remote)",
+      company: "Intelligaia Pvt. Ltd. · Remote, India",
       period: "Sep 2019 - Jul 2022",
       description:
         "Built and maintained React/Node.js web applications and REST APIs, and tested POS and eCommerce products across web, desktop and mobile.",

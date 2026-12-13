@@ -28,11 +28,11 @@ const services: Service[] = [
     icon: <Bot className="w-8 h-8 text-primary" />,
     title: "AI Product Development",
     description:
-      "Design and build production-ready AI applications, including copilots, chatbots, and SaaS platforms using modern LLMs and scalable architecture.",
+      "Design and build AI applications, including copilots, chatbots and SaaS platforms, using modern LLM APIs.",
     features: [
       "End-to-end development (frontend + backend + AI)",
       "RAG systems and AI workflows",
-      "Deployment-ready systems",
+      "Tests and deployment set-up included",
     ],
     bestFor: "Startups building AI products from scratch",
     whatsappMessage:
@@ -90,7 +90,7 @@ const services: Service[] = [
       "RAG pipeline testing",
       "Prompt reliability testing",
     ],
-    result: "More stable, accurate, and production-ready AI systems",
+    result: "Clear evidence of where your AI system works and where it fails",
     whatsappMessage:
       "Hi Babloo, I need help testing and evaluating my AI / LLM system for accuracy and reliability. Can we discuss your approach and pricing?",
   },
@@ -98,13 +98,13 @@ const services: Service[] = [
     icon: <Code2 className="w-8 h-8 text-pink-500" />,
     title: "Automated QA Frameworks",
     description:
-      "Build scalable, maintainable test automation frameworks that catch bugs before they reach production.",
+      "Build scalable, maintainable test automation frameworks that catch bugs before release.",
     features: [
       "End-to-end & API automation",
       "CI/CD integration",
       "Cross-browser & mobile coverage",
     ],
-    result: "Faster releases with fewer production defects",
+    result: "Regression checks that run on every release",
     whatsappMessage:
       "Hi Babloo, I want to build a scalable automation testing framework for my application. Can you help with setup, strategy, and cost?",
   },

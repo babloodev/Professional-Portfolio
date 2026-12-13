@@ -37,15 +37,11 @@ export function Education() {
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Circle className="w-2 h-2 fill-current flex-shrink-0" />
-                    <p>Best software project in College Tech fest "PRAYOG"</p>
+                    <p>Second Position, Web Development — College Tech Fest "PRAYOG", 2017</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Circle className="w-2 h-2 fill-current flex-shrink-0" />
-                    <p>Second Position in Web Development</p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Circle className="w-2 h-2 fill-current flex-shrink-0" />
-                    <p>Overall CGPA: 69%</p>
+                    <p>Aggregate: 69%</p>
                   </div>
                 </div>
               </div>
@@ -66,39 +62,34 @@ export function Education() {
                   {
                     title: "GenAI / ML Engineer",
                     org: "Coursera",
-                    year: "2024"
+                    year: ""
                   },
                   {
                     title: "Prompt Engineering",
                     org: "Coursera",
-                    year: "2024"
+                    year: ""
                   },
                   {
                     title: "Full-Stack MERN Developer",
                     org: "Coursera",
-                    year: "2023"
+                    year: ""
                   },
                   {
                     title: "Figma & Playwright (JS/TS)",
                     org: "Udemy",
-                    year: "2022"
-                  },
-                  {
-                    title: "QA / Manual / Automation Test Engineer",
-                    org: "Udemy",
-                    year: "2020"
+                    year: ""
                   },
                   {
                     title: "Python & Node.js",
                     org: "Naresh i Technologies",
-                    year: "2019"
+                    year: ""
                   }
                 ].map((cert, index) => (
                   <div key={index} className="flex items-start gap-3 group p-3 rounded-lg hover:bg-primary/5 transition-colors">
                     <Award className="w-5 h-5 text-primary mt-1 group-hover:scale-110 transition-transform flex-shrink-0" />
                     <div>
                       <p className="font-medium">{cert.title}</p>
-                      <p className="text-sm text-muted-foreground">{cert.org} - {cert.year}</p>
+                      <p className="text-sm text-muted-foreground">{cert.org}{cert.year ? ` - ${cert.year}` : ""}</p>
                     </div>
                   </div>
                 ))}

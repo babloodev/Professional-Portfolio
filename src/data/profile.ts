@@ -10,8 +10,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/bablooai/",
   github: "https://github.com/babloodev",
   calendly: "https://calendly.com/qa-babloo/15min",
-  resumeUrl:
-    "https://drive.google.com/file/d/1_9tAuxemwFD097EBrXLHprRjs_bTTx2f/view?usp=sharing",
+  // Resume button is hidden for now (see Contact.tsx). Old link, kept for reference:
+  // https://drive.google.com/file/d/1_9tAuxemwFD097EBrXLHprRjs_bTTx2f/view?usp=sharing
   availability: "Remote · 2 PM – 10 PM IST (UK/EU afternoons, US East mornings)",
   capacity: "I take one fixed-price project at a time, so it gets full attention.",
 } as const;

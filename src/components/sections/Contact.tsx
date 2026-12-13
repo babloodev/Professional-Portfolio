@@ -1,4 +1,4 @@
-import { Mail, Download, Calendar, Clock, Zap, ShieldCheck } from "lucide-react";
+import { Mail, Calendar, Clock, Zap, ShieldCheck } from "lucide-react";
 import { profile, mailtoUrl } from "@/data/profile";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
@@ -142,17 +142,7 @@ export function Contact() {
                 Schedule a Call
               </Button>
 
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2 hover:scale-105 transition-transform"
-                onClick={() =>
-                  window.open(profile.resumeUrl, "_blank", "noopener,noreferrer")
-                }
-              >
-                <Download className="w-5 h-5" />
-                Download Resume
-              </Button>
-
+              {/* Resume download hidden until Babloo approves publishing resume v2. */}
               <Button
                 variant="outline"
                 className="w-full justify-start gap-2 hover:scale-105 transition-transform"

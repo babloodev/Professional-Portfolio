@@ -100,6 +100,12 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
     const driveLink = formData.get("drive_link") as string;
     const details = textareaRef.current?.value || "";
 
+    // Honeypot: real visitors never see or tick this box; bots that fill every field do.
+    if (formData.get("botcheck")) {
+      setIsSubmitting(false);
+      return;
+    }
+
     // Validate WhatsApp (Basic check for 10+ digits)
     const phoneRegex = /^\d{10,}$/;
     if (!phoneRegex.test(whatsapp.replace(/\D/g, ""))) {
@@ -254,7 +260,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                       <h3 className="font-bold text-lg mb-2">Dev Pilot</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         I build a small MVP feature, component, or fix a complex
-                        bug in your existing codebase within 48 hours.
+                        bug in your existing codebase, on a small agreed scope.
                       </p>
                     </div>
                     <div className="p-6 rounded-2xl bg-secondary/20 border border-border/50 hover:border-primary/50 transition-colors">
@@ -329,7 +335,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                       {
                         id: "qa",
                         title: "Automate Critical Flow",
-                        desc: "Playwright, Cypress, Selenium scripts",
+                        desc: "Playwright or Selenium scripts",
                         icon: <TestTube />,
                         color: "text-green-500",
                         bg: "bg-green-500/10",
@@ -392,6 +398,14 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                     onSubmit={handleSubmit}
                     className="space-y-6 flex-1 flex flex-col"
                   >
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      className="hidden"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                    />
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label htmlFor="email">Work Email</Label>

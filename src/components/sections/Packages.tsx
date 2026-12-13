@@ -20,7 +20,7 @@ const steps = [
   {
     icon: <ClipboardList className="w-5 h-5" />,
     title: "Scope in writing",
-    text: "You share the problem and access. I reply with a fixed price, what's included and what isn't.",
+    text: "You share the problem and access. I reply with a fixed price, the scope, the exclusions and how we will check it is done.",
   },
   {
     icon: <FlaskConical className="w-5 h-5" />,
@@ -35,7 +35,7 @@ const steps = [
   {
     icon: <LifeBuoy className="w-5 h-5" />,
     title: "Optional care plan",
-    text: "If you want, I keep it running as APIs and tools change, for a small monthly fee.",
+    text: "If you want, I look after what I delivered as APIs and credentials change, for a monthly fee.",
   },
 ];
 
@@ -103,6 +103,12 @@ export function Packages() {
                   <span className="font-semibold text-foreground">Scope: </span>
                   <span>{offer.scope}</span>
                 </div>
+                {offer.tier && (
+                  <div>
+                    <span className="font-semibold text-foreground">Bigger job: </span>
+                    <span>{offer.tier}</span>
+                  </div>
+                )}
                 <div className="flex items-start gap-1">
                   <Ban className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" aria-hidden />
                   <div>
@@ -116,7 +122,6 @@ export function Packages() {
                     <span className="sr-only">Timeline: </span>
                     <span>
                       {offer.timeline}
-                      {offer.revisions !== "—" && ` · ${offer.revisions}`}
                     </span>
                   </div>
                 </div>
@@ -174,7 +179,7 @@ export function Packages() {
             </p>
             <ul className="space-y-2 mb-5 text-sm">
               {[
-                "n8n, Make and Zapier fixes and builds",
+                "n8n workflow fixes and builds",
                 "API, webhook and LLM integrations",
                 "Playwright and API test suites with CI",
                 "Ongoing maintenance for delivered work",

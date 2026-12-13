@@ -35,6 +35,12 @@
   status = 200
   force = false
 
+# Old mixed-case path (file renamed to lowercase llms.txt)
+[[redirects]]
+  from = "/Llms.txt"
+  to = "/llms.txt"
+  status = 301
+
 # SPA fallback (must be LAST)
 [[redirects]]
   from = "/*"

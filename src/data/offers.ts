@@ -1,4 +1,5 @@
-// Fixed-price offers (Phase 4). Prices, timelines and terms must be confirmed by Babloo before deploy.
+// Fixed-price offers. Source of truth: ai-revenue-factory/phase4/offers.md (Revenue Ops, 2026-12-13).
+// Keep scope, timelines, acceptance and payment wording in line with that sheet.
 export interface Offer {
   id: string;
   title: string;
@@ -9,7 +10,8 @@ export interface Offer {
   scope: string;
   notIncluded: string;
   timeline: string;
-  revisions: string;
+  /** Higher tier, shown under the scope. */
+  tier?: string;
 }
 
 export const offers: Offer[] = [
@@ -17,87 +19,86 @@ export const offers: Offer[] = [
     id: "workflow-fix",
     title: "Workflow Fix & Harden",
     priceFrom: "$99",
-    forWho: "Your n8n, Make or Zapier workflow fails, or silently drops data.",
+    forWho: "Your n8n workflow fails, duplicates or silently drops data.",
     includes: [
       "Root cause found and fixed",
-      "Error branch, retries and duplicate protection",
-      "Failure alert to email or Slack",
-      "Test-run log and a one-page handover note",
+      "Error handling: retry, then alert",
+      "Duplicate protection where data is written",
+      "Test-run log on sample data and a one-page note",
     ],
-    scope: "1 workflow, up to 15 steps, in your existing accounts",
-    notIncluded: "New integrations, new workflows, paid tool costs",
-    timeline: "2–3 working days",
-    revisions: "1 revision round",
+    scope: "1 n8n workflow, up to 10 nodes, in your existing accounts",
+    tier: "$149 for 11–15 nodes",
+    notIncluded: "New integrations or workflows, self-hosting, third-party API outages",
+    timeline: "3–5 days",
   },
   {
     id: "ai-app-repair",
     title: "AI-Built App Repair",
     priceFrom: "$149",
-    forWho: "Your Lovable, Bolt, Cursor or Replit app breaks in one key flow.",
+    forWho: "Your Lovable, Bolt, Cursor or Replit app has a specific bug or broken flow.",
     includes: [
-      "Bug reproduced and root cause explained",
-      "Fix in your repo as a pull request",
-      "An automated regression test for the fixed flow",
-      "Notes on related risks I noticed",
+      "Bug reproduced and fixed in a branch",
+      "An automated test that fails before and passes after",
+      "Pull request with notes",
     ],
-    scope: "1 bug or 1 broken flow · Node.js/Next.js/React or Python/FastAPI/Django",
-    notIncluded: "Redesigns, new features, database migrations",
-    timeline: "3–5 working days",
-    revisions: "1 revision round",
+    scope: "1 bug or 1 flow · Node.js, Next.js/React, Python/FastAPI/Django, Supabase/PostgreSQL",
+    tier: "$299 for up to 3 related bugs in one area",
+    notIncluded: "Redesigns, new features, migrations, mobile-native code, security certification",
+    timeline: "4–7 days",
   },
   {
     id: "integration",
     title: "API & Webhook Integration",
     priceFrom: "$199",
-    forWho: "You need two systems talking: CRM, forms, payments, Slack, your own API.",
+    forWho: "You need two systems connected: CRM, forms, payments, Slack, Sheets, Airtable.",
     includes: [
-      "Working integration with authentication",
-      "Retries, logging and duplicate-safe webhooks",
-      "Automated tests for the main paths",
-      "Setup and handover document",
+      "Authentication and field mapping",
+      "Retries, duplicate protection and logging",
+      "Signed webhooks where the source supports them",
+      "Automated tests on sample payloads and a handover note",
     ],
-    scope: "2 systems, 1 direction, documented APIs",
-    notIncluded: "Undocumented APIs, two-way sync, third-party API fees",
-    timeline: "5–7 working days",
-    revisions: "1 revision round",
+    scope: "1 direction between 2 systems with documented APIs",
+    tier: "$299 for two-way sync or one extra system",
+    notIncluded: "Undocumented or scraped APIs, migrating over 1,000 historic records, custom UI",
+    timeline: "1–2 weeks",
   },
   {
     id: "launch-readiness",
     title: "Launch-Readiness Test",
     priceFrom: "$149",
-    forWho: "You're about to launch a web or AI app and want the key flows checked first.",
+    forWho: "Your web app is about to launch, or just launched, and you want key flows checked.",
     includes: [
-      "Test plan for up to 5 critical flows",
-      "Playwright checks for those flows, runnable again later",
-      "Login, roles and data-access checks",
-      "Bug report with steps, severity and screenshots, plus one retest",
+      "Up to 5 key user flows tested by hand",
+      "Sign-up, sign-in and role-access checks",
+      "Findings ranked by severity, with steps to reproduce",
     ],
-    scope: "1 web app on a staging environment, up to 5 flows",
-    notIncluded: "Penetration testing, compliance sign-off, large load tests",
-    timeline: "3–5 working days",
-    revisions: "1 retest after your fixes",
+    scope: "Staging or a test account only",
+    tier: "$299 adds Playwright tests for the 5 flows, running in your CI",
+    notIncluded: "Penetration or load testing, compliance claims, fixing what is found (quoted separately)",
+    timeline: "4–7 days",
   },
   {
     id: "care-plan",
-    title: "Automation Care Plan",
+    title: "Automation Maintenance",
     priceFrom: "$79",
     priceNote: "/ month",
-    forWho: "Keep the automations I delivered working as APIs and tools change.",
+    forWho: "Keep a workflow or integration I delivered working as APIs and credentials change.",
     includes: [
-      "Monthly health check of delivered workflows",
-      "Fixes for breakages and expired credentials",
-      "Short monthly report",
+      "Weekly run-log check",
+      "Fixes after API or credential changes",
+      "One small tweak and a short monthly note",
     ],
-    scope: "Workflows I built or fixed for you · up to 2 hours a month",
-    notIncluded: "New builds (quoted separately), 24/7 on-call",
-    timeline: "Monthly, cancel any time",
-    revisions: "—",
+    scope: "1 workflow I delivered · up to 2 hours a month",
+    tier: "$99 / month for a second workflow",
+    notIncluded: "New builds, roll-over of unused hours, emergency response times",
+    timeline: "Paid monthly in advance · cancel with 30 days' notice",
   },
 ];
 
 export const offerTerms = [
-  "Fixed price and written scope agreed before work starts.",
-  "Payment through the hiring platform, or agreed milestones for direct clients.",
-  "No unlimited support and no guaranteed business results: you get the agreed deliverables, tested.",
-  "Bigger or custom work is quoted after a short call.",
+  "Written scope and acceptance criteria agreed before work starts.",
+  "Fixes are free until the agreed acceptance criteria pass; new requests after sign-off are quoted separately.",
+  "14-day warranty after acceptance for defects in what I delivered.",
+  "Marketplace clients pay through the platform. Direct clients: 100% upfront up to $150, or 50% upfront and 50% on acceptance for $151–299.",
+  "No guaranteed results and no unlimited support: you get the agreed deliverables, tested against the agreed criteria.",
 ];

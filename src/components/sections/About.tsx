@@ -141,7 +141,7 @@ export function About({ onOpenWizard }: AboutProps) {
               className="text-sm md:text-base italic"
               style={{ color: "hsl(var(--hero-text-secondary))" }}
             >
-              "Single owner from idea to production—designing, coding, and
+              "Single owner from idea to launch—designing, coding, and
               shipping full‑stack, AI-powered products & GenAI systems with QA baked in."
             </p>
           </motion.div>
