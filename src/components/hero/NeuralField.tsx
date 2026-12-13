@@ -23,6 +23,10 @@ export function NeuralField({ className }: { className?: string }) {
     const cores = navigator.hardwareConcurrency || 4;
     let w = 0, h = 0, dpr = 1;
     let running = false, visible = true, raf = 0;
+    // Touch devices: draw at ~30 fps and pause while the page is scrolling, so the canvas
+    // never competes with the scroll for the main thread.
+    let scrolling = false, scrollTimer = 0, lastFrame = 0;
+    const frameGap = coarse ? 33 : 0;
     const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
 
     type Node = { x: number; y: number; vx: number; vy: number; r: number };
@@ -97,14 +101,16 @@ export function NeuralField({ className }: { className?: string }) {
       }
     };
 
-    const step = () => {
+    const step = (now: number) => {
+      if (running) raf = requestAnimationFrame(step);
+      if (scrolling || now - lastFrame < frameGap) return;
+      lastFrame = now;
       for (const n of nodes) {
         n.x += n.vx; n.y += n.vy;
         if (n.x < -10) n.x = w + 10; else if (n.x > w + 10) n.x = -10;
         if (n.y < -10) n.y = h + 10; else if (n.y > h + 10) n.y = -10;
       }
       draw();
-      if (running) raf = requestAnimationFrame(step);
     };
 
     const start = () => {
@@ -125,7 +131,18 @@ export function NeuralField({ className }: { className?: string }) {
       if (visible) start(); else stop();
     });
     const onVis = () => (document.hidden ? stop() : start());
-    const ro = new ResizeObserver(() => { resize(); if (!running) draw(); });
+    const onScroll = () => {
+      scrolling = true;
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => { scrolling = false; }, 180);
+    };
+    // Mobile browsers resize the viewport height as the address bar hides; only rebuild on width changes.
+    let lastW = -1;
+    const ro = new ResizeObserver(() => {
+      const width = Math.round(canvas.getBoundingClientRect().width);
+      if (width === lastW) return;
+      lastW = width; resize(); if (!running) draw();
+    });
 
     const idle = (cb: () => void) => {
       const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
@@ -139,6 +156,7 @@ export function NeuralField({ className }: { className?: string }) {
       io.observe(canvas);
       ro.observe(canvas);
       document.addEventListener("visibilitychange", onVis);
+      if (coarse) window.addEventListener("scroll", onScroll, { passive: true });
       if (!coarse && !reduce) {
         canvas.parentElement?.addEventListener("pointermove", onMove, { passive: true });
         canvas.parentElement?.addEventListener("pointerleave", onLeave);
@@ -149,6 +167,8 @@ export function NeuralField({ className }: { className?: string }) {
     return () => {
       stop(); io.disconnect(); ro.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(scrollTimer);
       canvas.parentElement?.removeEventListener("pointermove", onMove);
       canvas.parentElement?.removeEventListener("pointerleave", onLeave);
     };

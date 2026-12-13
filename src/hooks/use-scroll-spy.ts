@@ -74,7 +74,24 @@ export function scrollToId(id: string) {
   if (id === "top") {
     window.scrollTo({ top: 0, behavior });
   } else {
-    document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior, block: "start" });
+    // Off-screen sections use estimated heights on phones (content-visibility), so the first scroll
+    // can land a little off once they render. Correct it after the scroll settles.
+    if (el) {
+      let tries = 0;
+      const settle = () => {
+        const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        const off = el.getBoundingClientRect().top - margin;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        if (Math.abs(off) > 6 && !atBottom && tries++ < 3) {
+          window.scrollBy({ top: off, behavior: "auto" });
+          window.setTimeout(settle, 120);
+        }
+      };
+      if ("onscrollend" in window && behavior === "smooth") window.addEventListener("scrollend", settle, { once: true });
+      else window.setTimeout(settle, behavior === "smooth" ? 900 : 60);
+    }
   }
   history.replaceState(null, "", id === "top" ? window.location.pathname : `#${id}`);
 }

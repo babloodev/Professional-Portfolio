@@ -520,3 +520,80 @@
     display: none;
   }
 }
+
+/* ===================== Phase 6: touch feel and mobile performance ===================== */
+/* Theme switch: no colour transitions for the two frames while the class changes. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Touch: no 300 ms tap delay, no grey tap flash, instant pressed feedback. */
+a,
+button,
+label,
+summary,
+[role="button"],
+[role="radio"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: none) {
+  .tap-press {
+    transition: transform 0.12s ease, background-color 0.12s ease;
+  }
+  .tap-press:active {
+    transform: scale(0.94);
+    background-color: hsl(var(--foreground) / 0.08);
+  }
+  a.btn-press:active,
+  button.btn-press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Phones and touch devices: keep the look but drop the costliest paint work while scrolling. */
+@media (max-width: 767px), (pointer: coarse) {
+  /* Header and menu keep a lighter blur; content cards lose theirs (they scroll over a moving canvas). */
+  .glass {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.3) inset, 0 6px 18px -10px hsl(222 47% 5% / 0.25);
+  }
+  .dark .glass {
+    box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.07) inset, 0 6px 18px -10px hsl(0 0% 0% / 0.55);
+  }
+  main .glass,
+  main [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: hsl(var(--background) / 0.9);
+  }
+  .dark main .glass,
+  .dark main [class*="backdrop-blur"] {
+    background-color: hsl(222 40% 9% / 0.92);
+  }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  /* Sections off screen skip style, layout and paint until they come near the viewport,
+     which keeps theme switches and menu taps cheap on phones. */
+  main > section:not(#top) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1100px;
+  }
+}
+
+/* Hero colour orbs: soft radial gradients instead of 110–120 px CSS blur filters. They look the same
+   and cost a fraction to paint, which matters on phones and during theme switches. */
+.hero-orb { border-radius: 9999px; pointer-events: none; }
+.hero-orb--cyan { background: radial-gradient(closest-side, rgb(34 211 238 / 0.2), rgb(34 211 238 / 0.08) 45%, transparent); }
+.hero-orb--blue { background: radial-gradient(closest-side, rgb(59 130 246 / 0.15), rgb(59 130 246 / 0.06) 45%, transparent); }
+.hero-orb--violet { background: radial-gradient(closest-side, rgb(139 92 246 / 0.1), rgb(139 92 246 / 0.04) 45%, transparent); }
+.dark .hero-orb--cyan { background: radial-gradient(closest-side, rgb(6 182 212 / 0.15), rgb(6 182 212 / 0.06) 45%, transparent); }
+.dark .hero-orb--blue { background: radial-gradient(closest-side, rgb(37 99 235 / 0.2), rgb(37 99 235 / 0.08) 45%, transparent); }
+.dark .hero-orb--violet { background: radial-gradient(closest-side, rgb(124 58 237 / 0.15), rgb(124 58 237 / 0.06) 45%, transparent); }
+.hero-orb--glow { background: radial-gradient(closest-side, rgb(34 211 238 / 0.2), rgb(34 211 238 / 0.08) 45%, transparent); }
+/* Rendered once at idle after load so every section's real height is remembered
+   (contain-intrinsic-size: auto), keeping menu and anchor jumps exact. */
+.cv-measure main > section { content-visibility: visible !important; }
