@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
-const WHATSAPP_NUMBER = "917888632265";
+import { whatsappUrl } from "@/data/profile";
 
 type Service = {
   icon: React.ReactNode;
@@ -111,10 +111,7 @@ const services: Service[] = [
 ];
 
 function openWhatsApp(message: string) {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    message
-  )}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
 }
 
 export function Services() {
@@ -128,14 +125,14 @@ export function Services() {
         className="text-center mb-12"
       >
         <span className="text-primary font-semibold tracking-wider uppercase text-sm">
-          What I Offer
+          Custom projects
         </span>
         <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">
-          Specialized Services
+          What I build
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          AI Engineer specializing in GenAI, RAG systems, QA automation, and
-          full-stack SaaS development.
+          Larger or open-ended work, quoted after a short call: AI products,
+          automations, full-stack SaaS and test automation.
         </p>
       </motion.div>
 

@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Terminal, Shield, Code as Code2, Database, Brain, Sparkles, Layers, Search, Cpu, Bot, Rocket, MousePointer2 } from "lucide-react";
+import { ArrowRight, Terminal, Shield, Code as Code2, Database, Brain, Sparkles, Layers, Search, Cpu, Bot, Rocket, MousePointer2, Workflow, Plug } from "lucide-react";
+import { profile } from "@/data/profile";
 
 interface AboutProps {
   onOpenWizard?: () => void;
@@ -20,19 +21,19 @@ export function About({ onOpenWizard }: AboutProps) {
     clientX,
     clientY,
   }: React.MouseEvent) {
-    let { left, top } = currentTarget.getBoundingClientRect();
+    const { left, top } = currentTarget.getBoundingClientRect();
     mouseX.set(clientX - left);
     mouseY.set(clientY - top);
   }
 
-  const scrollToProjects = () => {
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToId = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-12 md:pt-16 transition-colors duration-500"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-24 transition-colors duration-500"
       style={{ backgroundColor: "hsl(var(--hero-bg))" }}
       onMouseMove={handleMouseMove}
     >
@@ -62,7 +63,7 @@ export function About({ onOpenWizard }: AboutProps) {
 
       <div className="container relative z-10 px-4 py-12 mx-auto grid lg:grid-cols-2 gap-12 items-center">
         {/* Left: Content */}
-        <div className="text-left space-y-8 -mt-8 md:-mt-12">
+        <div className="text-left space-y-6">
           <motion.button
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -80,91 +81,47 @@ export function About({ onOpenWizard }: AboutProps) {
             }}
           >
             <Sparkles className="w-4 h-4 text-cyan-500" />
-            <span>Available for New Projects</span>
+            <span>Available for freelance &amp; contract work · Remote</span>
           </motion.button>
 
-          {/* Animated Headline (H1 for primary SEO keyword targeting) */}
+          {/* Headline (H1 for primary SEO keyword targeting) */}
           <motion.h1
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-              },
-            }}
-            aria-label="AI Agent Developer and Full Stack Developer building intelligent GenAI products and scalable systems"
-            className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight leading-tight"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight"
             style={{ color: "hsl(var(--hero-text-primary))" }}
           >
-            {/* Split text for staggered reveal */}
-            {[
-  "Build",
-  "Production",
-  "Ready",
-  "AI",
-  "Products",
-  "&",
-  "Scalable",
-  "Systems",
-   "With QA"
-].map((word, i) => (
-              <motion.span
-                key={i}
-                variants={{
-                  hidden: { opacity: 0, y: 20, filter: "blur(10px)" },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    transition: { duration: 0.8, ease: [0.2, 0.65, 0.3, 0.9] },
-                  },
-                }}
-                className={`inline-block mr-2 ${
-                  ["Ready", "AI", "Products"].includes(word)
-                    ? "text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600"
-                    : ""
-                }`}
-              >
-                {word}{" "}
-              </motion.span>
-            ))}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">
+              AI
+            </span>{" "}
+            &amp; Full-Stack Engineer
+            <span
+              className="block mt-3 text-xl md:text-2xl lg:text-3xl font-semibold"
+              style={{ color: "hsl(var(--hero-text-secondary))" }}
+            >
+              {profile.subheadline}
+            </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="text-xl md:text-2xl max-w-2xl leading-relaxed font-medium"
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-lg md:text-xl max-w-2xl leading-relaxed"
             style={{ color: "hsl(var(--hero-text-secondary))" }}
           >
-            Helping startups build{" "}
-            <span
-              className="font-bold relative inline-block"
-              style={{ color: "hsl(var(--hero-text-primary))" }}
-            >
-               AI-powered products, SaaS platforms
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-cyan-500/50 rounded-full"></span>
-            </span>
-            ,{" "}
-            <span
-              className="font-bold relative inline-block"
-              style={{ color: "hsl(var(--hero-text-primary))" }}
-            >
-            automate workflows
-            </span>
-            ,{" "}
-            <span
-              className="font-bold relative inline-block"
-              style={{ color: "hsl(var(--hero-text-primary))" }}
-            >
-              Custom CRMs/ERP
+            With 7+ years across AI, full-stack development and QA automation, I
+            build and fix{" "}
+            <span className="font-semibold" style={{ color: "hsl(var(--hero-text-primary))" }}>
+              AI agents, workflow automations, API integrations and full-stack apps
             </span>{" "}
-            and scale with reliable systems.{" "}
-            <span className="opacity-90 block mt-2 text-lg">
-              for startups, product teams, and agencies.
+            for startups, small businesses and agencies, and I test them the way
+            a QA engineer would{" "}
+            <span className="font-semibold" style={{ color: "hsl(var(--hero-text-primary))" }}>
+              before they go live
             </span>
+            .
           </motion.p>
 
           <motion.div
@@ -197,26 +154,36 @@ export function About({ onOpenWizard }: AboutProps) {
           >
             <Button
               size="lg"
-              onClick={onOpenWizard}
+              onClick={() => scrollToId("packages")}
               className="font-bold transition-all shadow-lg hover:shadow-xl hover:scale-105 border-0"
-              /* Removed manual bg-cyan-500 class to let Button default (gradient) take over */
             >
-              Start a Risk-Free AI Build
+              See fixed-price services
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
             <Button
               size="lg"
               variant="outline"
-              onClick={scrollToProjects}
+              onClick={onOpenWizard}
               className="transition-colors hover:bg-secondary/50"
               style={{
                 borderColor: "hsl(var(--pill-border))",
                 color: "hsl(var(--hero-text-primary))",
               }}
             >
-              Review Full-Stack & GenAI Work
+              Start a Risk-Free Pilot
             </Button>
           </motion.div>
+
+          <p className="text-sm -mt-4" style={{ color: "hsl(var(--hero-text-secondary))" }}>
+            {profile.availability} ·{" "}
+            <button
+              type="button"
+              onClick={() => scrollToId("projects")}
+              className="underline underline-offset-4 hover:text-primary"
+            >
+              see my work
+            </button>
+          </p>
 
           {/* Mobile-only Tech Stack Display */}
           <motion.div
@@ -229,6 +196,7 @@ export function About({ onOpenWizard }: AboutProps) {
               { icon: Brain, label: "LLMs" },
               { icon: Code2, label: "React/Next.js" },
               { icon: Terminal, label: "Node.js" },
+              { icon: Workflow, label: "n8n" },
               { icon: Search, label: "RAG" },
               { icon: Shield, label: "QA Auto" },
             ].map((tech, i) => (
@@ -291,7 +259,9 @@ export function About({ onOpenWizard }: AboutProps) {
           >
             {[
               { icon: Brain, label: "LLMs", color: "text-purple-400" },
-              { icon: Bot, label: "AI/ML Engineer", color: "text-pink-400" },
+              { icon: Bot, label: "AI Agents", color: "text-pink-400" },
+              { icon: Workflow, label: "n8n", color: "text-rose-400" },
+              { icon: Plug, label: "APIs & Webhooks", color: "text-teal-400" },
               { icon: Search, label: "RAG Systems", color: "text-blue-400" },
               {
                 icon: Rocket,

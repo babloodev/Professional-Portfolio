@@ -13,6 +13,8 @@ import {
   Chrome,
   Sparkles,
   ClipboardCheck,
+  Filter,
+  BellRing,
 } from "lucide-react";
 
 export interface Project {
@@ -21,13 +23,42 @@ export interface Project {
   tags: string[];
   category: "dev" | "test";
   links: {
+    // Use "" or "#" when there is no public link; the card then hides that icon.
     demo: string;
     github: string;
   };
   icon?: React.ReactNode;
+  /** Shown as a badge, e.g. "Portfolio demo". */
+  label?: string;
+  /** Short line under the description, e.g. how to see the code. */
+  note?: string;
 }
 
 export const projects: Project[] = [
+  // --- Portfolio demos (built by Babloo with synthetic data; not paid client work) ---
+  {
+    title: "AI Lead Qualifier",
+    description:
+      "FastAPI service plus n8n workflow that scores inbound leads with an LLM, falls back to rules when the model fails, ignores duplicate webhook retries and routes hot leads. Includes rate limiting, signed requests and a bot honeypot. 115 automated tests running in GitHub Actions CI; the concurrency tests caught a real database-locking bug, which I fixed.",
+    tags: ["Python", "FastAPI", "n8n", "LLM", "Webhooks", "Pytest", "GitHub Actions"],
+    category: "dev",
+    links: { demo: "", github: "" },
+    icon: <Filter className="w-8 h-8 text-primary" />,
+    label: "Portfolio demo",
+    note: "Synthetic data, not client work. Private repo: code walkthrough on request.",
+  },
+  {
+    title: "Appointment Reminder Automation",
+    description:
+      "Confirmation and reminder workflow with consent tracking, opt-out handling, quiet hours, retries and protection against double messages. Messaging is simulated, so no real messages are sent. 51 automated tests.",
+    tags: ["Python", "Automation", "Scheduling", "Pytest"],
+    category: "dev",
+    links: { demo: "", github: "" },
+    icon: <BellRing className="w-8 h-8 text-emerald-500" />,
+    label: "Portfolio demo",
+    note: "Synthetic data and simulated messages, not client work. Walkthrough on request.",
+  },
+
   // --- Development Projects ---
   {
     title: "RAG-Powered SaaS Platform",
@@ -175,7 +206,7 @@ export const projects: Project[] = [
   {
     title: "E-commerce Automation Suite",
     description:
-      "End-to-end test automation framework covering 500+ test cases for a high-traffic retail platform.",
+      "End-to-end test automation framework for a retail eCommerce platform, covering registration, product search, cart, checkout and payment flows.",
     tags: ["Selenium", "Java", "TestNG", "Jenkins"],
     category: "test",
     links: { demo: "#", github: "https://github.com/bablooqa" },
@@ -193,7 +224,7 @@ export const projects: Project[] = [
   {
     title: "Mobile App QA",
     description:
-      "Automated mobile testing using Appium for a fintech application, reducing regression time by 60%.",
+      "Automated Android and iOS regression testing with Appium for a fintech application.",
     tags: ["Appium", "Java", "Android", "iOS"],
     category: "test",
     links: { demo: "#", github: "https://github.com/bablooqa" },

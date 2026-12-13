@@ -1,5 +1,10 @@
 import { useState, useRef } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -167,6 +172,10 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[95vw] md:max-w-[1000px] h-[90vh] md:h-[650px] p-0 overflow-hidden bg-background/95 backdrop-blur-xl border-primary/20 flex shadow-2xl">
+        <DialogTitle className="sr-only">Request a risk-free pilot</DialogTitle>
+        <DialogDescription className="sr-only">
+          Four steps: how the pilot works, choose a pilot, share details, confirmation.
+        </DialogDescription>
         {/* Sidebar / Progress for Desktop */}
         <div className="hidden md:flex flex-col w-64 bg-secondary/30 p-8 border-r border-border/50 justify-between">
           <div>

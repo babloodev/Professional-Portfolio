@@ -4,31 +4,35 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
+  // Source: resume v2 (Dec 2026), which Babloo confirmed as the reference on 2026-12-13.
+  // Only results the resume states are shown.
   const experiences = [
     {
-      title: "QA Automation Engineer",
-      company: "Intelligaia Pvt. Ltd.",
-      period: "Jan 2021 - Present",
+      title: "GenAI Engineer · Full-Stack Developer · QA Automation",
+      company: "DigiHelp IT Services LLP · Remote, India",
+      period: "Jul 2022 - Present",
       description:
-        "Led quality assurance for POS System development, transitioning from manual to automated testing while maintaining high standards through CI/CD integration.",
-      skills: ["Manual Testing", "Automation", "CI/CD", "POS Systems"],
+        "Build LLM-powered applications, RAG knowledge assistants and support chatbots, backend APIs and admin dashboards, and keep them reliable with UI/API test automation and AI-output testing.",
+      skills: ["RAG", "LLM APIs", "FastAPI", "Node.js", "React / Next.js", "n8n", "Playwright", "Pytest"],
       achievements: [
-        "Reduced test execution time by 70%",
-        "Implemented automated regression suite",
-        "Improved system reliability by 95%",
+        "Retrieval workflows: ingestion, embeddings, vector search and grounded answers",
+        "OpenAI, Claude and Gemini integrations with memory, structured outputs and tool calling",
+        "AI response testing: edge cases, output validation, groundedness and hallucination checks",
+        "Automated UI/API regression coverage with Playwright, Selenium, Pytest and BDD",
       ],
     },
     {
-      title: "Quality Assurance Engineer",
-      company: "Meon Technologies Pvt. Ltd.",
-      period: "Aug 2019 - Nov 2020",
+      title: "Full-Stack Developer (MERN) · QA Automation",
+      company: "Intelligaia · Mohali, India (remote)",
+      period: "Sep 2019 - Jul 2022",
       description:
-        "Developed and executed QA processes for KYC/ReKYC projects, ensuring compliance with regulatory standards while automating key testing tasks.",
-      skills: ["KYC", "Compliance", "Automation", "Regulatory Testing"],
+        "Built and maintained React/Node.js web applications and REST APIs, and tested POS and eCommerce products across web, desktop and mobile.",
+      skills: ["React", "Node.js", "Express", "MongoDB", "AWS", "Selenium", "Appium", "JMeter"],
       achievements: [
-        "Automated 80% of test cases",
-        "Reduced compliance issues by 90%",
-        "Optimized testing workflow",
+        "REST APIs with authentication, validation and third-party integrations",
+        "Automated eCommerce flows: registration, search, cart, checkout and payment",
+        "API testing (Postman, SoapUI), database checks and JMeter load tests",
+        "Test runs wired into CI/CD with Git, GitHub and Jenkins",
       ],
     },
   ];
@@ -46,7 +50,7 @@ export function Experience() {
         <div className="space-y-6 md:space-y-12">
           {experiences.map((exp, index) => (
             <div
-              key={exp.title}
+              key={exp.period}
               className={cn(
                 "relative",
                 "md:pl-24",
@@ -82,7 +86,7 @@ export function Experience() {
                   </div>
 
                   <div className="space-y-2">
-                    <h4 className="font-medium">Key Achievements</h4>
+                    <h4 className="font-medium">Highlights</h4>
                     {exp.achievements.map((achievement, i) => (
                       <div
                         key={i}
