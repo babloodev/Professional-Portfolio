@@ -1,6 +1,7 @@
 # Static files — serve as-is (must come before SPA catch-all)
 /sitemap.xml    /sitemap.xml   200
 /robots.txt     /robots.txt    200
+/Llms.txt       /llms.txt      301
 
 # SPA fallback
 /*              /index.html    200

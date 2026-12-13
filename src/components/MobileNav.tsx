@@ -5,6 +5,8 @@ import {
   SheetContent,
   SheetTrigger,
   SheetClose,
+  SheetTitle,
+  SheetDescription,
 } from "@/components/ui/sheet";
 import { motion } from "framer-motion";
 import React from "react";
@@ -27,11 +29,13 @@ export function MobileNav({
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden">
+        <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
           <Menu className="h-6 w-6" />
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-72">
+        <SheetTitle className="sr-only">Site menu</SheetTitle>
+        <SheetDescription className="sr-only">Jump to a section or start a pilot request.</SheetDescription>
         <div className="flex flex-col gap-6 mt-12">
           {/* Pilot Button */}
           <SheetClose asChild>

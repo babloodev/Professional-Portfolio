@@ -23,6 +23,22 @@ Disallow: /tmp/
 # Disallow: /api/        # uncomment ONLY if /api/ is private and not needed by the site
 # Disallow: /*.json$     # optional; wildcard support is inconsistent across AI crawlers
 
+# Explicit welcome for AI search and answer engines (already covered by "*" above;
+# listed so the intent is clear if a stricter default is added later).
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Googlebot
+Allow: /
+
 # Block one aggressive scraper that ignores rules and drives
 # bandwidth cost without sending citations or traffic.
 User-agent: Bytespider
@@ -30,3 +46,4 @@ Disallow: /
 
 # Sitemap
 Sitemap: https://bablookumar.netlify.app/sitemap.xml
+# Plain-text summary for AI tools: https://bablookumar.netlify.app/llms.txt

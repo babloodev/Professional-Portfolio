@@ -2,6 +2,10 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
+import { Packages } from "@/components/sections/Packages";
+import { Faq } from "@/components/sections/Faq";
+import { WhatsAppChat } from "@/components/WhatsAppChat";
+import { profile } from "@/data/profile";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
@@ -25,6 +29,7 @@ function App() {
   });
 
   const sections = {
+    PRICING: useRef<HTMLDivElement>(null),
     PROJECTS: useRef<HTMLDivElement>(null),
     SERVICES: useRef<HTMLDivElement>(null),
     EXPERIENCE: useRef<HTMLDivElement>(null),
@@ -142,13 +147,22 @@ function App() {
       </motion.div>
 
       {/* Sections */}
-      <section>
+      <section aria-label="Introduction">
         <About onOpenWizard={() => setWizardOpen(true)} />
+      </section>
+      <section
+        className="py-16 scroll-mt-20"
+        id="packages"
+        ref={sections.PRICING}
+        aria-label="Fixed-price services"
+      >
+        <Packages />
       </section>
       <section
         className="py-16 bg-gradient-to-r from-background to-secondary"
         id="projects"
         ref={sections.PROJECTS}
+        aria-label="Projects"
       >
         <Projects />
       </section>
@@ -175,6 +189,9 @@ function App() {
         <Education />
       </section>
       {/* Removed TryBeforeHire Section */}
+      <section className="py-16" id="faq" aria-label="Frequently asked questions">
+        <Faq />
+      </section>
       <section
         className="relative overflow-hidden py-20"
         id="contact"
@@ -192,12 +209,19 @@ function App() {
         transition={{ duration: 0.5 }}
       >
         <p className="text-sm font-medium text-foreground">
-          © 2026 All rights reserved.
+          © 2026 {profile.name} · {profile.headline}
+        </p>
+        <p className="text-xs text-muted-foreground mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <a className="hover:text-primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a className="hover:text-primary" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a className="hover:text-primary" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </p>
         <p className="text-xs text-muted-foreground mt-1">
-          Designed &amp; developed by Babloo Kumar v3.0.0
+          Designed &amp; developed by Babloo Kumar v3.1.0
         </p>
       </motion.footer>
+
+      <WhatsAppChat />
 
       {/* Wizard Modal */}
       <TryBeforeHireWizard open={wizardOpen} onOpenChange={setWizardOpen} />

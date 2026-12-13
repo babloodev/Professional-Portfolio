@@ -12,7 +12,7 @@ export function Projects() {
   );
 
   return (
-    <section id="projects" className="py-20 bg-secondary/20">
+    <div className="py-4">
       <div className="container px-4 mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -24,14 +24,17 @@ export function Projects() {
             Featured Projects
           </h2>
           <p className="text-lg text-muted-foreground">
-            A selection of projects where I've either built the full stack or
-            ensured absolute quality through rigorous testing.
+            Apps and automations I've built, and products I've tested.
+            Portfolio demos are labelled as demos.
           </p>
         </motion.div>
 
         <div className="flex justify-center mb-12">
-          <div className="bg-secondary/50 p-1.5 rounded-full inline-flex border border-border/50 backdrop-blur-sm">
+          <div role="tablist" aria-label="Project type" className="bg-secondary/50 p-1.5 rounded-full inline-flex border border-border/50 backdrop-blur-sm">
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "dev"}
               onClick={() => setActiveTab("dev")}
               className={cn(
                 "px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
@@ -40,9 +43,12 @@ export function Projects() {
                   : "text-muted-foreground hover:text-foreground hover:bg-secondary"
               )}
             >
-              Built & Delivered (Dev)
+              Built (AI & Full-Stack)
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "test"}
               onClick={() => setActiveTab("test")}
               className={cn(
                 "px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
@@ -73,6 +79,6 @@ export function Projects() {
           </AnimatePresence>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

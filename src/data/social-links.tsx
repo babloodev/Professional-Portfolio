@@ -1,15 +1,16 @@
 import { Linkedin, Github, Code2, Terminal, MessageSquare } from 'lucide-react';
+import { profile } from './profile';
 
 export const socialLinks = [
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/qababloo/",
+    url: profile.linkedin,
     icon: <Linkedin className="w-5 h-5" />,
     color: "bg-[#0077B5]"
   },
   {
     name: "GitHub",
-    url: "https://github.com/bablooqa",
+    url: profile.github,
     icon: <Github className="w-5 h-5" />,
     color: "bg-[#333]"
   },
@@ -27,7 +28,7 @@ export const socialLinks = [
   },
   {
     name: "WhatsApp",
-    url: "https://wa.me/7888632265?text=Hi%20Babloo",
+    url: `https://wa.me/${profile.whatsappNumber}?text=Hi%20Babloo`,
     icon: <MessageSquare className="w-5 h-5" />,
     color: "bg-[#25D366]"
   }

@@ -1,4 +1,5 @@
-import { Mail, Download, Calendar, Sparkles, Zap, ShieldCheck } from "lucide-react";
+import { Mail, Calendar, Clock, Zap, ShieldCheck } from "lucide-react";
+import { profile, mailtoUrl } from "@/data/profile";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,16 +7,16 @@ import { socialLinks } from "@/data/social-links";
 
 const taglines = [
   {
-    icon: <Sparkles className="w-4 h-4" />,
-    text: "Trusted by startups to ship AI products fast",
-  },
-  {
     icon: <Zap className="w-4 h-4" />,
-    text: "Full-stack React, Next.js & GenAI engineering",
+    text: "Fixed-price scopes agreed in writing",
   },
   {
     icon: <ShieldCheck className="w-4 h-4" />,
-    text: "Production-grade quality with built-in QA automation",
+    text: "Tested before handover",
+  },
+  {
+    icon: <Clock className="w-4 h-4" />,
+    text: profile.availability,
   },
 ];
 
@@ -79,17 +80,18 @@ export function Contact() {
             Let's Connect
           </h2>
           <p className="text-white/90 text-lg leading-relaxed">
-            Hiring managers and founders — let's turn your idea into a
-            production-ready product. I help startups and teams ship reliable{" "}
+            Founders, small businesses and agencies: tell me what you need
+            built, fixed or tested. I reply with a clear plan and a{" "}
+            <span className="font-semibold text-white">fixed quote</span>{" "}
+            for{" "}
             <span className="font-semibold text-white">
-              AI, React &amp; full-stack web applications
-            </span>{" "}
-            with speed, quality, and clarity.
+              AI automation, integrations, full-stack apps and test automation
+            </span>
+            .
           </p>
           <p className="text-white/80 mt-3">
-            From GenAI copilots and RAG systems to scalable SaaS platforms and
-            QA automation — built for startups that need to move fast without
-            breaking trust.
+            Freelance, fixed-price, part-time contract and white-label work for
+            agencies. {profile.capacity}
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -118,7 +120,7 @@ export function Contact() {
                   key={link.name}
                   variant="outline"
                   className="w-full justify-start gap-2 hover:scale-105 transition-transform"
-                  onClick={() => window.open(link.url, "_blank")}
+                  onClick={() => window.open(link.url, "_blank", "noopener,noreferrer")}
                 >
                   {link.icon}
                   {link.name}
@@ -133,36 +135,23 @@ export function Contact() {
               <Button
                 className="w-full justify-start gap-2 bg-gradient-to-r from-cyan-400 to-blue-600 hover:opacity-90"
                 onClick={() =>
-                  window.open("https://calendly.com/qa-babloo/15min", "_blank")
+                  window.open(profile.calendly, "_blank", "noopener,noreferrer")
                 }
               >
                 <Calendar className="w-5 h-5" />
                 Schedule a Call
               </Button>
 
+              {/* Resume download hidden until Babloo approves publishing resume v2. */}
               <Button
                 variant="outline"
                 className="w-full justify-start gap-2 hover:scale-105 transition-transform"
-                onClick={() =>
-                  window.open(
-                    "https://drive.google.com/file/d/1_9tAuxemwFD097EBrXLHprRjs_bTTx2f/view?usp=sharing",
-                    "_blank"
-                  )
-                }
-              >
-                <Download className="w-5 h-5" />
-                Download Resume
-              </Button>
-
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2 hover:scale-105 transition-transform"
-                onClick={() =>
-                  window.open("mailto:bablooshahcse@gmail.com", "_blank")
-                }
+                onClick={() => {
+                  window.location.href = mailtoUrl("Project enquiry");
+                }}
               >
                 <Mail className="w-5 h-5" />
-                Send Email
+                Email {profile.email}
               </Button>
             </div>
           </Card>
