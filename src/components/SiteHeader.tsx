@@ -32,7 +32,7 @@ export function SiteHeader({ onOpenPilot }: SiteHeaderProps) {
     hold(id === "top" ? null : id);
     setMenuOpen(false);
     // Let the mobile sheet close before scrolling so focus return does not cancel the scroll.
-    window.setTimeout(() => scrollToId(id), menuOpen ? 220 : 0);
+    window.setTimeout(() => scrollToId(id), menuOpen ? 180 : 0);
   };
 
   return (
@@ -121,7 +121,7 @@ export function SiteHeader({ onOpenPilot }: SiteHeaderProps) {
             <Dialog.Trigger asChild>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+                className="tap-press inline-flex h-11 w-11 items-center justify-center rounded-full outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="h-5 w-5" aria-hidden />
@@ -132,7 +132,7 @@ export function SiteHeader({ onOpenPilot }: SiteHeaderProps) {
                 <Dialog.Portal forceMount>
                   <Dialog.Overlay asChild forceMount>
                     <motion.div
-                      className="fixed inset-0 z-50 bg-background/40 backdrop-blur-sm"
+                      className="fixed inset-0 z-50 bg-background/60"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
@@ -144,7 +144,7 @@ export function SiteHeader({ onOpenPilot }: SiteHeaderProps) {
                       initial={{ opacity: 0, y: -16, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                      transition={{ duration: 0.32, ease }}
+                      transition={{ duration: 0.22, ease }}
                     >
                       <Dialog.Title className="sr-only">Site menu</Dialog.Title>
                       <div className="flex items-center justify-between">
@@ -154,7 +154,7 @@ export function SiteHeader({ onOpenPilot }: SiteHeaderProps) {
                         <Dialog.Close asChild>
                           <button
                             type="button"
-                            className="inline-flex h-10 w-10 items-center justify-center rounded-full outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary"
+                            className="tap-press inline-flex h-11 w-11 items-center justify-center rounded-full outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary"
                             aria-label="Close menu"
                           >
                             <X className="h-5 w-5" aria-hidden />
@@ -180,7 +180,7 @@ export function SiteHeader({ onOpenPilot }: SiteHeaderProps) {
                                   onClick={go(item.id)}
                                   aria-current={isActive ? "location" : undefined}
                                   className={cn(
-                                    "flex items-center justify-between rounded-2xl px-4 py-3 text-lg font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary",
+                                    "btn-press flex min-h-12 items-center justify-between rounded-2xl px-4 py-3 text-lg font-medium outline-none transition-[transform,background-color] duration-150 active:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-primary",
                                     isActive ? "glass-pill--active text-foreground" : "text-foreground/80 hover:bg-foreground/5"
                                   )}
                                 >
@@ -198,7 +198,7 @@ export function SiteHeader({ onOpenPilot }: SiteHeaderProps) {
                           setMenuOpen(false);
                           onOpenPilot();
                         }}
-                        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-3 font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        className="btn-press mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl transition-transform duration-150 bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-3 font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                       >
                         Start a pilot
                         <ArrowRight className="h-4 w-4" aria-hidden />

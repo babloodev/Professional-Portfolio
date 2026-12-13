@@ -54,6 +54,8 @@ export function AgentTerminal() {
   const [shown, setShown] = useState(0);
   const [typed, setTyped] = useState(0);
   const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Phones type in bigger chunks, so the console re-renders about half as often.
+  const chunk = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches ? 4 : 2;
   const lines = RUNS[run].lines;
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export function AgentTerminal() {
     if (shown < lines.length) {
       const current = lines[shown];
       if (typed < current.text.length) {
-        timer = window.setTimeout(() => setTyped((n) => n + 2), current.tone === "cmd" ? 34 : 14);
+        timer = window.setTimeout(() => setTyped((n) => n + chunk), (current.tone === "cmd" ? 34 : 14) * (chunk / 2));
       } else {
         timer = window.setTimeout(() => {
           setShown((s) => s + 1);
@@ -81,7 +83,7 @@ export function AgentTerminal() {
       }, 3200);
     }
     return () => window.clearTimeout(timer);
-  }, [shown, typed, lines, reduce]);
+  }, [shown, typed, lines, reduce, chunk]);
 
   return (
     <motion.figure

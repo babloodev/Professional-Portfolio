@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight, Terminal, Shield, Code as Code2, Database, Brain, Layers, Search, Cpu, Bot, Workflow, Plug, Sparkles, MousePointer2, Rocket,
@@ -41,6 +41,8 @@ export function About({ onOpenWizard }: AboutProps) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const orbY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const fieldOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3]);
+  // Scroll-linked parallax only where there is a mouse: on phones it adds work to every scroll frame.
+  const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px), (pointer: coarse)").matches);
 
   return (
     <section
@@ -59,13 +61,13 @@ export function About({ onOpenWizard }: AboutProps) {
             backgroundSize: "56px 56px",
           }}
         />
-        <motion.div style={{ y: orbY }} className="absolute inset-0">
-          <div className="absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-cyan-400/20 blur-[110px] dark:bg-cyan-500/15" />
-          <div className="absolute right-[-6rem] top-1/3 h-[460px] w-[460px] rounded-full bg-blue-500/15 blur-[120px] dark:bg-blue-600/20" />
-          <div className="absolute bottom-[-8rem] left-1/3 h-[380px] w-[380px] rounded-full bg-violet-500/10 blur-[120px] dark:bg-violet-600/15" />
+        <motion.div style={touch ? undefined : { y: orbY }} className="absolute inset-0">
+          <div className="hero-orb hero-orb--cyan absolute -left-[13rem] -top-[4rem] h-[640px] w-[640px]" />
+          <div className="hero-orb hero-orb--blue absolute right-[-14rem] top-[calc(33%-7.5rem)] h-[700px] w-[700px]" />
+          <div className="hero-orb hero-orb--violet absolute bottom-[-15.5rem] left-[calc(33%-7.5rem)] h-[620px] w-[620px]" />
         </motion.div>
       </div>
-      <motion.div className="absolute inset-0" style={{ opacity: fieldOpacity }}>
+      <motion.div className="absolute inset-0" style={touch ? undefined : { opacity: fieldOpacity }}>
         <NeuralField className="h-full w-full" />
       </motion.div>
 
@@ -207,7 +209,7 @@ export function About({ onOpenWizard }: AboutProps) {
             ))}
           </motion.ul>
           <AgentTerminal />
-          <div className="absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/20 blur-[100px]" aria-hidden />
+          <div className="hero-orb hero-orb--glow absolute left-1/2 top-1/2 -z-10 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2" aria-hidden />
         </div>
       </div>
     </section>

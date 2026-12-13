@@ -12,7 +12,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       onClick={() => setTheme(dark ? "light" : "dark")}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       className={cn(
-        "relative inline-flex h-10 w-10 items-center justify-center rounded-full outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary",
+        "tap-press relative inline-flex h-11 w-11 items-center justify-center rounded-full outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary",
         className
       )}
     >
