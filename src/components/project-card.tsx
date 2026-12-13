@@ -1,7 +1,7 @@
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { Project } from "@/data/projects";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 interface ProjectCardProps {
   project: Project;
@@ -14,31 +14,26 @@ const isRealLink = (url?: string) => !!url && url !== "#";
 export function ProjectCard({ project }: ProjectCardProps) {
   const hasGithub = isRealLink(project.links.github);
   const hasDemo = isRealLink(project.links.demo);
-  const githubIsRepo =
-    hasGithub && /github\.com\/[^/]+\/[^/]+/.test(project.links.github);
+  const githubIsRepo = hasGithub && /github\.com\/[^/]+\/[^/]+/.test(project.links.github);
 
   return (
-    <Card className="flex flex-col h-full bg-card/50 backdrop-blur-sm border-primary/10 hover:border-primary/30 transition-all duration-300 hover:shadow-xl group">
-      <div className="p-6 flex flex-col h-full">
-        <div className="flex items-start justify-between mb-4">
-          <div className="p-2 bg-primary/10 rounded-lg text-primary group-hover:scale-110 transition-transform duration-300">
+    <SpotlightCard className="group flex h-full flex-col">
+      <div className="flex h-full flex-col p-6">
+        <div className="mb-4 flex items-start justify-between">
+          <div className="rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-600/10 p-2.5 text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
             {project.icon}
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             {hasGithub && (
               <a
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={
-                  githubIsRepo
-                    ? `${project.title} source code on GitHub`
-                    : "GitHub profile"
-                }
+                aria-label={githubIsRepo ? `${project.title} source code on GitHub` : "GitHub profile"}
                 title={githubIsRepo ? "Source code" : "GitHub profile"}
-                className="p-2 hover:bg-secondary rounded-full transition-colors text-muted-foreground hover:text-primary"
+                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-primary"
               >
-                <Github className="w-5 h-5" />
+                <Github className="h-5 w-5" />
               </a>
             )}
             {hasDemo && (
@@ -48,49 +43,45 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 rel="noopener noreferrer"
                 aria-label={`Open ${project.title}`}
                 title="Open live site or demo"
-                className="p-2 hover:bg-secondary rounded-full transition-colors text-muted-foreground hover:text-primary"
+                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-primary"
               >
-                <ExternalLink className="w-5 h-5" />
+                <ExternalLink className="h-5 w-5" />
               </a>
             )}
           </div>
         </div>
 
         {project.label && (
-          <Badge
-            variant="outline"
-            className="w-fit mb-2 border-amber-500/40 text-amber-600 dark:text-amber-400"
-          >
+          <Badge variant="outline" className="mb-2 w-fit border-amber-500/40 text-amber-700 dark:text-amber-400">
             {project.label}
           </Badge>
         )}
 
-        <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-          {project.title}
-        </h3>
+        <h3 className="mb-2 text-xl font-bold transition-colors group-hover:text-primary">{project.title}</h3>
 
-        <p className="text-muted-foreground mb-4 text-sm flex-grow">
-          {project.description}
-        </p>
+        <p className="mb-4 flex-grow text-sm text-muted-foreground">{project.description}</p>
 
-        {project.note && (
-          <p className="text-xs text-muted-foreground/90 italic mb-4">
-            {project.note}
-          </p>
-        )}
+        {project.note && <p className="mb-4 text-xs italic text-muted-foreground/90">{project.note}</p>}
 
-        <div className="flex flex-wrap gap-2 mt-auto">
+        <div className="mt-auto flex flex-wrap gap-2">
           {project.tags.map((tag) => (
-            <Badge
-              key={tag}
-              variant="secondary"
-              className="bg-secondary/50 hover:bg-secondary"
-            >
+            <Badge key={tag} variant="secondary" className="bg-secondary/60 transition-colors hover:bg-cyan-500/15 hover:text-foreground">
               {tag}
             </Badge>
           ))}
         </div>
+
+        {project.caseStudy && (
+          <a
+            href={`/projects/${project.caseStudy}/`}
+            className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg text-sm font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Read the case study
+            <span className="sr-only">: {project.title}</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+          </a>
+        )}
       </div>
-    </Card>
+    </SpotlightCard>
   );
 }

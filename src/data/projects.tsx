@@ -31,6 +31,8 @@ export interface Project {
   label?: string;
   /** Short line under the description, e.g. how to see the code. */
   note?: string;
+  /** Slug of a static case-study page at /projects/<slug>/ (see src/content/case-studies.json). */
+  caseStudy?: string;
 }
 
 export const projects: Project[] = [
@@ -45,6 +47,7 @@ export const projects: Project[] = [
     icon: <Filter className="w-8 h-8 text-primary" />,
     label: "Portfolio demo",
     note: "Synthetic data, not client work. Private repo: code walkthrough on request.",
+    caseStudy: "ai-lead-qualifier",
   },
   {
     title: "Appointment Reminder Automation",
@@ -56,27 +59,22 @@ export const projects: Project[] = [
     icon: <BellRing className="w-8 h-8 text-emerald-500" />,
     label: "Portfolio demo",
     note: "Synthetic data and simulated messages, not client work. Walkthrough on request.",
+    caseStudy: "appointment-reminder-automation",
   },
 
   // --- Development Projects ---
   {
     title: "AI-Powered QA Test Case Management Platform",
     description:
-      "Open-source MVP that helps QA teams generate, manage, and export test cases using LLMs (OpenAI GPT-4 / Claude). FastAPI + Next.js stack with Excel export, real-time updates, and a clean SaaS-style UI. Frontend built with React 18, TypeScript, Vite, Tailwind, shadcn/ui (Radix primitives), Framer Motion, React Hook Form + Zod, and Lucide icons.",
-    tags: [
-      "Open Source",
-      "FastAPI",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "shadcn/ui",
-      "LLM",
-    ],
+      "Open-source MVP that helps QA teams generate, manage and export test cases with OpenAI or Claude. FastAPI and SQLite backend, Next.js and Tailwind frontend, and formatted Excel export.",
+    tags: ["Open Source", "FastAPI", "Next.js", "React", "Tailwind", "SQLite", "LLM"],
     category: "dev",
-    links: { demo: "", github: "" },
+    links: { demo: "", github: "https://github.com/babloodev/ai-qa-testcase-platform" },
     icon: <ClipboardCheck className="w-8 h-8 text-emerald-500" />,
+    label: "Open source · MIT",
+    caseStudy: "ai-qa-test-case-platform",
   },
+
   {
     title: "GenAI Chatbot Platform",
     description:

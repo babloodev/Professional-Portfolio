@@ -21,6 +21,13 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Hashed build files never change, so browsers can keep them for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # Explicit passthrough so SPA catch-all doesn't swallow these
 [[redirects]]
@@ -41,8 +48,9 @@
   to = "/llms.txt"
   status = 301
 
-# SPA fallback (must be LAST)
+# The site is one page plus static case-study pages, so unknown paths get a real 404
+# (a catch-all that returns the home page with 200 creates "soft 404s" for search engines).
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404

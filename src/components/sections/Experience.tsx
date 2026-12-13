@@ -1,16 +1,18 @@
+import { motion } from "framer-motion";
 import { Briefcase, Circle } from "lucide-react";
+import { ease } from "@/lib/motion";
 import { GradientCard } from "@/components/ui/gradient-card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
   // Source: resume v2 (Dec 2026), which Babloo confirmed as the reference on 2026-12-13.
-  // Only results the resume states are shown. Employer names: only the one already on the
-  // live site (Intelligaia) is shown; the current employer stays generic until Babloo approves.
+  // Only results the resume states are shown. Babloo asked on 2026-12-13 for the current
+  // employer to be named exactly "DigiHelp IT Services".
   const experiences = [
     {
       title: "GenAI Engineer · Full-Stack Developer · QA Automation",
-      company: "IT services company · Remote, India",
+      company: "DigiHelp IT Services · Remote, India",
       period: "Jul 2022 - Present",
       description:
         "Build LLM-powered applications, RAG knowledge assistants and support chatbots, backend APIs and admin dashboards, and keep them reliable with UI/API test automation and AI-output testing.",
@@ -40,18 +42,32 @@ export function Experience() {
 
   return (
     <div className="container mx-auto px-4">
-      <h2 className="text-3xl font-bold mb-12 flex items-center gap-2">
-        <Briefcase className="w-6 h-6" />
-        PROFESSIONAL EXPERIENCE
-      </h2>
+      <div className="mb-12 max-w-3xl">
+        <span className="text-sm font-semibold uppercase tracking-wider text-primary">Experience</span>
+        <h2 className="mt-2 flex items-center gap-2 text-3xl font-bold md:text-4xl">
+          <Briefcase className="h-7 w-7" aria-hidden />
+          Professional experience
+        </h2>
+      </div>
       <div className="relative">
         {/* Timeline line - visible only on desktop */}
-        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/20 via-primary/50 to-primary/20 hidden md:block"></div>
+        <motion.div
+          aria-hidden
+          className="absolute left-8 top-0 bottom-0 hidden w-0.5 origin-top bg-gradient-to-b from-cyan-400 via-blue-500 to-violet-500/40 md:block"
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1.2, ease }}
+        />
 
         <div className="space-y-6 md:space-y-12">
           {experiences.map((exp, index) => (
-            <div
+            <motion.div
               key={exp.period}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.6, delay: index * 0.12, ease }}
               className={cn(
                 "relative",
                 "md:pl-24",
@@ -60,8 +76,8 @@ export function Experience() {
                   "before:absolute before:left-[50%] before:-translate-x-[50%] before:top-full before:h-4 before:w-0.5 before:bg-gradient-to-b before:from-primary/50 before:to-transparent before:md:hidden"
               )}
             >
-              <div className="absolute left-6 w-4 h-4 rounded-full bg-primary border-4 border-background hidden md:block"></div>
-              <GradientCard className="transform transition-all duration-300 hover:scale-[1.02]">
+              <div aria-hidden className="absolute left-6 top-7 hidden h-4 w-4 rounded-full border-4 border-background bg-cyan-500 shadow-[0_0_0_4px_rgba(34,211,238,0.18)] md:block" />
+              <GradientCard className="transition-shadow duration-300 hover:shadow-xl">
                 <div className="flex flex-col md:flex-row justify-between items-start mb-4">
                   <div>
                     <h3 className="text-xl font-semibold">{exp.title}</h3>
@@ -100,7 +116,7 @@ export function Experience() {
                   </div>
                 </div>
               </GradientCard>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

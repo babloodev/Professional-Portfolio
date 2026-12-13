@@ -1,0 +1,151 @@
+[
+  {
+    "slug": "ai-lead-qualifier",
+    "title": "AI Lead Qualifier",
+    "label": "Portfolio demo",
+    "kind": "SoftwareSourceCode",
+    "metaTitle": "AI Lead Qualifier: LLM lead scoring with FastAPI and n8n | Babloo",
+    "metaDescription": "Case study: a FastAPI webhook and n8n workflow that scores inbound leads with an LLM, blocks duplicate webhooks and routes hot leads. 115 automated tests.",
+    "summary": "A webhook service that scores inbound sales leads with an LLM, saves them to a CRM store and routes them: hot leads alert sales, warm leads go to nurture, cold leads to a newsletter, and spam is dropped. An n8n workflow calls it.",
+    "disclaimer": "Portfolio demo built with synthetic data. It is not client work. The repository is private; a code walkthrough is available on request.",
+    "problem": "Website and form leads arrive faster than a small sales team can read them. Hot leads wait while spam, duplicate webhook retries and half-filled forms pile up, and a raw LLM call can fail or return output that breaks the next step.",
+    "solution": [
+      "LLM scoring with structured output: the model returns JSON that is validated against a Pydantic schema, and the tier is re-derived from the score so it stays consistent.",
+      "Failure handling: one retry, then a rule-based scorer. The record is marked degraded so a person can review it.",
+      "Duplicate protection: an Idempotency-Key header, or email plus message hash, is claimed before scoring, so a retried webhook gets HTTP 409 instead of a second alert.",
+      "Abuse protection: per-IP rate limit, optional HMAC signature with a five-minute replay window, an origin allow-list and a hidden honeypot field.",
+      "Prompt-injection hardening: the lead is passed as data inside tags, the system prompt says to ignore instructions in it, and the output is schema-checked."
+    ],
+    "architecture": [
+      "Website form or Typeform",
+      "n8n Webhook",
+      "POST /leads (FastAPI)",
+      "Scorer: LLM or rules",
+      "SQLite CRM store",
+      "Route: hot alert, warm nurture, cold newsletter, spam drop"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "n8n",
+      "OpenAI-compatible and Anthropic APIs",
+      "Pytest",
+      "GitHub Actions"
+    ],
+    "testing": [
+      "115 automated tests (pytest) run in GitHub Actions on every push and pull request.",
+      "Concurrency tests send parallel duplicate and distinct webhooks: one alert per lead, no lost leads.",
+      "Regression tests cover invalid input, authentication, rate limiting, LLM and API failures, and Indian currency formats in budgets."
+    ],
+    "deployment": "Runs fully offline with the rule-based scorer and no API key; two environment variables switch it to a real LLM. Alerts go to a simulated outbox unless a Slack webhook is set.",
+    "outcomes": [
+      "115 passing automated tests in CI",
+      "Duplicate webhooks produce one alert, not two",
+      "Works with no API key, and with OpenAI-compatible or Anthropic models"
+    ],
+    "limits": [
+      "The CRM is SQLite; a real client needs a HubSpot, Pipedrive or Zoho adapter.",
+      "The n8n workflow JSON is checked for structure by the tests but has not yet been run inside an n8n instance.",
+      "With a real LLM, a lead's own text can still try to push its score up, so hot leads should keep a human check."
+    ],
+    "links": {}
+  },
+  {
+    "slug": "appointment-reminder-automation",
+    "title": "Appointment Reminder Automation",
+    "label": "Portfolio demo",
+    "kind": "SoftwareSourceCode",
+    "metaTitle": "Appointment Reminder Automation case study | Babloo Kumar Sah",
+    "metaDescription": "Case study: appointment confirmations and reminders with consent tracking, opt-outs, quiet hours, retries and no double sends. 51 tests; messaging simulated.",
+    "summary": "An engine that sends booking confirmations and reminders, handles replies such as confirm, reschedule and stop, and keeps staff in the loop for anything unclear. Messaging is simulated, so no real messages are sent.",
+    "disclaimer": "Portfolio demo with synthetic data and a simulated messaging provider. It is not client work. A walkthrough is available on request.",
+    "problem": "Missed appointments cost appointment-based businesses time and money, but reminder tools that double-message people, ignore opt-outs or send at night damage trust and can break messaging rules.",
+    "solution": [
+      "Timing rules: a booking confirmation, a 24-hour reminder and a 2-hour reminder, with no double message when a reminder is already due.",
+      "Quiet hours: nothing is sent between 9 PM and 8 AM; reminders that would fall in that window are moved.",
+      "Consent: nothing is sent without consent, reminder and review consent are separate, and every change is logged with a timestamp. STOP withdraws both.",
+      "Replies: a reply only acts when the whole message is one of a short list of known phrases in English, Hindi or Hinglish; everything else goes to a person and changes nothing.",
+      "Idempotency: each send is reserved in the database first with a unique constraint, so re-runs or two workers never double-message."
+    ],
+    "architecture": [
+      "Bookings (synthetic)",
+      "Scheduler tick",
+      "Engine: what to send now",
+      "Reserve send (unique key)",
+      "Simulated messaging provider",
+      "Replies: confirm, reschedule, stop, or hand to staff"
+    ],
+    "stack": [
+      "Python (standard library)",
+      "SQLite",
+      "Local dashboard",
+      "unittest / pytest"
+    ],
+    "testing": [
+      "51 automated tests with 153 reply cases.",
+      "Covers timing, idempotency, concurrency, consent, replies, failures, a 300-a-day load and the dashboard.",
+      "Failures retry twice, then alert staff; there is no silent re-send."
+    ],
+    "deployment": "Runs locally with Python 3.10+ and no third-party packages. A simulated three-day run and a local dashboard show the flow. A real pilot would need an approved messaging provider account and a data processing agreement first.",
+    "outcomes": [
+      "51 passing automated tests",
+      "No double messages across re-runs or parallel workers",
+      "Opt-outs and quiet hours enforced in code"
+    ],
+    "limits": [
+      "Messaging is simulated; no real messages have been sent.",
+      "Summary numbers in the demo come from a random simulation, not from a real business."
+    ],
+    "links": {}
+  },
+  {
+    "slug": "ai-qa-test-case-platform",
+    "title": "AI-Powered QA Test Case Management Platform",
+    "label": "Open source",
+    "kind": "SoftwareSourceCode",
+    "metaTitle": "AI QA Test Case Platform: LLM test-case generation | Babloo",
+    "metaDescription": "Case study: an open-source MVP that generates, manages and exports QA test cases with OpenAI or Claude, built with FastAPI, SQLite and Next.js. MIT licence.",
+    "summary": "An open-source MVP that helps QA teams generate test cases with OpenAI or Claude, organise them by project, edit priority and status, and export them to Excel.",
+    "disclaimer": "Personal open-source project, MIT licence. Not client work.",
+    "problem": "Writing and maintaining test cases by hand is slow, and test cases spread across documents and spreadsheets are hard to keep consistent.",
+    "solution": [
+      "AI generation: test cases are generated with the OpenAI or Anthropic API from a feature description.",
+      "Project and test-case management: create projects, then edit, filter and organise test cases by priority and status.",
+      "Excel export: formatted Excel files generated with pandas and openpyxl.",
+      "Clean separation: a FastAPI backend with routes for projects, test cases, AI generation and export, and a Next.js frontend that calls it."
+    ],
+    "architecture": [
+      "Next.js frontend",
+      "FastAPI REST API",
+      "AI service: OpenAI or Claude",
+      "SQLite via SQLAlchemy",
+      "Excel export service"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "SQLite",
+      "pandas",
+      "openpyxl",
+      "Next.js 14",
+      "React",
+      "Tailwind CSS",
+      "OpenAI / Anthropic APIs"
+    ],
+    "testing": [],
+    "deployment": "Runs locally: the FastAPI server on port 8000 and the Next.js app on port 3000, with an OpenAI or Anthropic API key in an environment file.",
+    "outcomes": [
+      "Public source code under the MIT licence"
+    ],
+    "limits": [
+      "MVP: SQLite storage and no hosted demo.",
+      "No automated test suite in the repository yet."
+    ],
+    "links": {
+      "github": "https://github.com/babloodev/ai-qa-testcase-platform"
+    }
+  }
+]

@@ -9,7 +9,8 @@ import {
   CircleCheck as CheckCircle2,
   MessageCircle,
 } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { ease } from "@/lib/motion";
 
 import { whatsappUrl } from "@/data/profile";
 
@@ -110,10 +111,6 @@ const services: Service[] = [
   },
 ];
 
-function openWhatsApp(message: string) {
-  window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
-}
-
 export function Services() {
   return (
     <div className="container mx-auto px-4">
@@ -140,25 +137,13 @@ export function Services() {
         {services.map((service, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease }}
           >
-            <Card
-              role="button"
-              tabIndex={0}
-              onClick={() => openWhatsApp(service.whatsappMessage)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  openWhatsApp(service.whatsappMessage);
-                }
-              }}
-              aria-label={`Discuss ${service.title} on WhatsApp`}
-              className="group p-6 h-full flex flex-col cursor-pointer border-primary/10 bg-card/50 backdrop-blur-sm transition-all hover:shadow-xl hover:-translate-y-1 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              <div className="mb-4 p-3 bg-secondary/50 rounded-lg w-fit transition-colors group-hover:bg-primary/10">
+            <SpotlightCard className="group p-6 h-full flex flex-col">
+              <div className="mb-4 w-fit rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-600/10 p-3 transition-transform duration-300 group-hover:-translate-y-0.5">
                 {service.icon}
               </div>
               <h3 className="text-xl font-bold mb-3">{service.title}</h3>
@@ -192,20 +177,18 @@ export function Services() {
                     </span>
                   </p>
                 )}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openWhatsApp(service.whatsappMessage);
-                  }}
-                  className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm px-4 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                <a
+                  href={whatsappUrl(service.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-4 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
                   aria-label={`Discuss ${service.title} on WhatsApp`}
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4" aria-hidden />
                   Discuss on WhatsApp
-                </button>
+                </a>
               </div>
-            </Card>
+            </SpotlightCard>
           </motion.div>
         ))}
       </div>

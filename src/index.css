@@ -75,7 +75,7 @@
 
 @layer base {
   * {
-    @apply border-border scroll-smooth;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
@@ -328,5 +328,195 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* ===================== Phase 5: brand, glass and motion ===================== */
+/* Wordmark font: Unbounded ExtraBold (SIL OFL 1.1, see /fonts/Unbounded-OFL.txt),
+   subset to the letters of "BABLOO" so it stays about 1 KB. */
+@font-face {
+  font-family: "Unbounded Brand";
+  src: url("/fonts/unbounded-800-brand.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+.brand-wordmark {
+  font-family: "Unbounded Brand", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-image: linear-gradient(100deg, hsl(var(--foreground)) 0%, hsl(var(--foreground)) 55%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@layer base {
+  /* Sections carry scroll-margin-top (scroll-mt-24) for the fixed header; no html scroll-padding,
+     because the two would add up and double the gap. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Liquid-glass surface: blur + saturation, a soft top highlight and a hairline border. */
+  .glass {
+    position: relative;
+    background: hsl(var(--background) / 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    box-shadow:
+      0 1px 0 0 hsl(0 0% 100% / 0.35) inset,
+      0 10px 30px -12px hsl(222 47% 5% / 0.25);
+  }
+  .dark .glass {
+    background: hsl(222 40% 8% / 0.55);
+    border-color: hsl(0 0% 100% / 0.09);
+    box-shadow:
+      0 1px 0 0 hsl(0 0% 100% / 0.08) inset,
+      0 12px 32px -12px hsl(0 0% 0% / 0.6);
+  }
+  .glass::before {
+    /* refraction-like sheen along the top edge */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.22), transparent 42%);
+    opacity: 0.5;
+  }
+  .dark .glass::before {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.07), transparent 45%);
+    opacity: 1;
+  }
+  .glass-pill {
+    background: hsl(var(--foreground) / 0.07);
+    box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.06) inset;
+  }
+  .glass-pill--active {
+    background: linear-gradient(180deg, hsl(var(--background) / 0.95), hsl(var(--background) / 0.75));
+    box-shadow:
+      0 0 0 1px hsl(var(--foreground) / 0.1) inset,
+      0 4px 14px -6px hsl(199 89% 48% / 0.45);
+  }
+  .dark .glass-pill--active {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.16), hsl(0 0% 100% / 0.07));
+    box-shadow:
+      0 0 0 1px hsl(0 0% 100% / 0.12) inset,
+      0 4px 18px -6px hsl(190 90% 50% / 0.45);
+  }
+
+  /* Cursor-responsive light for cards (CSS vars set by useSpotlight). */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), hsl(190 95% 55% / 0.12), transparent 45%);
+    z-index: -1;
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+  .spotlight-border {
+    /* animated gradient hairline that brightens toward the cursor */
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), hsl(190 95% 55% / 0.55), hsl(var(--border)) 60%) border-box;
+    border: 1px solid transparent;
+  }
+}
+
+/* Brand mark animation */
+.brand-mark--animated .brand-mark__halo {
+  animation: bm-pulse 3.2s ease-in-out infinite;
+}
+.brand-mark--animated .brand-mark__signal {
+  stroke-dasharray: 6 94;
+  animation: bm-signal 4.5s linear infinite;
+  opacity: 0.85;
+}
+@keyframes bm-pulse {
+  0%, 100% { transform: scale(0.7); opacity: 0.05; }
+  45% { transform: scale(1.15); opacity: 0.35; }
+}
+@keyframes bm-signal {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* WhatsApp launcher: an occasional soft ripple, not a constant blink */
+.wa-ripple::before,
+.wa-ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgb(16 185 129 / 0.55);
+  opacity: 0;
+  animation: wa-ripple 9s ease-out infinite;
+  animation-delay: 4s;
+  pointer-events: none;
+}
+.wa-ripple::after {
+  animation-delay: 4.4s;
+}
+@keyframes wa-ripple {
+  0% { transform: scale(1); opacity: 0.7; }
+  12% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .brand-mark__signal {
+    display: none;
   }
 }
