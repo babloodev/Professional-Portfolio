@@ -31,6 +31,7 @@ Written scope and acceptance criteria before work starts; fixes are free until t
 - Jul 2022 - present: GenAI engineer, full-stack developer and QA automation at DigiHelp IT Services (remote, India): LLM apps, RAG assistants and chatbots, OpenAI/Claude/Gemini integrations, FastAPI/Node.js APIs, React/Next.js dashboards, Playwright/Selenium/Pytest test automation.
 - Sep 2019 - Jul 2022: full-stack developer (MERN) and QA automation at Intelligaia: React/Node.js apps and REST APIs; POS and eCommerce test automation (Selenium, Appium, Postman, JMeter, Jenkins CI).
 - B.Tech, Computer Science & Engineering, IK Gujral Punjab Technical University (2015-2019).
+- Certificate: Project: Generative AI Applications with RAG and LangChain, authorised by IBM and offered through Coursera (Apr 2026, grade 96%, credential ID 1UGV8SNU38BE). https://coursera.org/share/f14e66578c5da2b59f99e5d92de44167
 
 ## Hire / Contact
 - Website: https://bablookumar.netlify.app/
