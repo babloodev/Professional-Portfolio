@@ -89,8 +89,8 @@ export const projects: Project[] = [
   {
     title: "LinkedIn AI Assistant",
     description:
-      "Chrome extension that uses local LLMs to summarize posts and generate smart replies for LinkedIn networking.",
-    tags: ["JavaScript", "Chrome API", "Ollama", "React"],
+      "Chrome extension that summarizes LinkedIn posts and drafts replies with LLMs, using prompt engineering and model APIs.",
+    tags: ["JavaScript", "Chrome API", "LLM", "React"],
     category: "dev",
     links: { demo: "#", github: "" },
     icon: <Chrome className="w-8 h-8 text-blue-500" />,

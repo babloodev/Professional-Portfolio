@@ -18,8 +18,15 @@ Written scope and acceptance criteria before work starts; fixes are free until t
 - AI Lead Qualifier: FastAPI + n8n lead scoring with an LLM, rule fallback, duplicate-safe webhooks, 115 automated tests in CI.
 - Appointment Reminder Automation: consent tracking, quiet hours, retries, no double messages, 51 automated tests.
 
+## Experience (from resume)
+- 7+ years across AI engineering, full-stack development and QA automation.
+- Jul 2022 - present: GenAI engineer, full-stack developer and QA automation (IT services company, remote, India): LLM apps, RAG assistants and chatbots, OpenAI/Claude/Gemini integrations, FastAPI/Node.js APIs, React/Next.js dashboards, Playwright/Selenium/Pytest test automation.
+- Sep 2019 - Jul 2022: full-stack developer (MERN) and QA automation at Intelligaia: React/Node.js apps and REST APIs; POS and eCommerce test automation (Selenium, Appium, Postman, JMeter, Jenkins CI).
+- B.Tech, Computer Science & Engineering, IK Gujral Punjab Technical University (2015-2019).
+
 ## Hire / Contact
 - Website: https://bablookumar.netlify.app/
+- WhatsApp: https://wa.me/917888632265
 - Email: bablooshahcse@gmail.com
 - LinkedIn: https://www.linkedin.com/in/bablooai/
 - GitHub: https://github.com/babloodev

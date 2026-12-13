@@ -3,6 +3,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
 import { Packages } from "@/components/sections/Packages";
+import { Faq } from "@/components/sections/Faq";
+import { WhatsAppChat } from "@/components/WhatsAppChat";
 import { profile } from "@/data/profile";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
@@ -187,6 +189,9 @@ function App() {
         <Education />
       </section>
       {/* Removed TryBeforeHire Section */}
+      <section className="py-16" id="faq" aria-label="Frequently asked questions">
+        <Faq />
+      </section>
       <section
         className="relative overflow-hidden py-20"
         id="contact"
@@ -215,6 +220,8 @@ function App() {
           Designed &amp; developed by Babloo Kumar v3.1.0
         </p>
       </motion.footer>
+
+      <WhatsAppChat />
 
       {/* Wizard Modal */}
       <TryBeforeHireWizard open={wizardOpen} onOpenChange={setWizardOpen} />
