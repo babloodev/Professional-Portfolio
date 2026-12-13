@@ -11,7 +11,8 @@ import {
   PackageCheck,
   LifeBuoy,
 } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { ease } from "@/lib/motion";
 import { Badge } from "@/components/ui/badge";
 import { offers, offerTerms } from "@/data/offers";
 import { profile, whatsappUrl, mailtoUrl } from "@/data/profile";
@@ -66,12 +67,12 @@ export function Packages() {
           <motion.div
             key={offer.id}
             id={`offer-${offer.id}`}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.08 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease }}
           >
-            <Card className="p-6 h-full flex flex-col border-primary/10 bg-card/60 backdrop-blur-sm hover:border-primary/40 transition-colors">
+            <SpotlightCard className="p-6 h-full flex flex-col backdrop-blur-sm">
               <div className="flex items-start justify-between gap-3 mb-2">
                 <h3 className="text-xl font-bold">{offer.title}</h3>
                 <div className="text-right shrink-0">
@@ -134,7 +135,7 @@ export function Packages() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
                   aria-label={`Ask about ${offer.title} on WhatsApp`}
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden />
@@ -152,19 +153,19 @@ export function Packages() {
                   Email
                 </a>
               </div>
-            </Card>
+            </SpotlightCard>
           </motion.div>
         ))}
 
         {/* Agency / white-label card fills the 6th grid slot */}
         <motion.div
           id="agencies"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: offers.length * 0.08 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, delay: 0.16, ease }}
         >
-          <Card className="p-6 h-full flex flex-col bg-gradient-to-br from-cyan-500/10 to-blue-600/10 border-primary/30">
+          <SpotlightCard className="p-6 h-full flex flex-col bg-gradient-to-br from-cyan-500/10 to-blue-600/10">
             <div className="flex items-center gap-2 mb-2">
               <Handshake className="w-6 h-6 text-primary" aria-hidden />
               <h3 className="text-xl font-bold">For agencies</h3>
@@ -200,7 +201,7 @@ export function Packages() {
               <Mail className="w-4 h-4" aria-hidden />
               Talk about partnering
             </a>
-          </Card>
+          </SpotlightCard>
         </motion.div>
       </div>
 
@@ -209,9 +210,13 @@ export function Packages() {
         <h3 className="text-2xl font-bold text-center mb-8">How I work</h3>
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {steps.map((step, i) => (
-            <li
+            <motion.li
               key={step.title}
-              className="rounded-xl border border-primary/10 bg-card/50 p-5"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease }}
+              className="rounded-2xl border border-foreground/10 bg-card/50 p-5"
             >
               <div className="flex items-center gap-2 mb-2 text-primary">
                 <span className="text-sm font-bold">{i + 1}</span>
@@ -219,7 +224,7 @@ export function Packages() {
                 <span className="font-semibold text-foreground">{step.title}</span>
               </div>
               <p className="text-sm text-muted-foreground">{step.text}</p>
-            </li>
+            </motion.li>
           ))}
         </ol>
         <ul className="mt-6 max-w-3xl mx-auto space-y-1.5 text-sm text-muted-foreground">

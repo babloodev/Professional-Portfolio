@@ -1,424 +1,213 @@
 import { useRef } from "react";
-import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Terminal, Shield, Code as Code2, Database, Brain, Sparkles, Layers, Search, Cpu, Bot, Rocket, MousePointer2, Workflow, Plug } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  ArrowRight, Terminal, Shield, Code as Code2, Database, Brain, Layers, Search, Cpu, Bot, Workflow, Plug, Sparkles, MousePointer2, Rocket,
+} from "lucide-react";
 import { profile } from "@/data/profile";
+import { NeuralField } from "@/components/hero/NeuralField";
+import { AgentTerminal } from "@/components/hero/AgentTerminal";
+import { scrollToId } from "@/hooks/use-scroll-spy";
+import { ease } from "@/lib/motion";
 
 interface AboutProps {
   onOpenWizard?: () => void;
 }
 
-// TechPill removed
+const TECH = [
+  { icon: Brain, label: "LLMs", color: "text-violet-500 dark:text-violet-400" },
+  { icon: Bot, label: "AI Agents", color: "text-fuchsia-500 dark:text-fuchsia-400" },
+  { icon: Search, label: "RAG", color: "text-blue-500 dark:text-blue-400" },
+  { icon: Workflow, label: "n8n", color: "text-rose-500 dark:text-rose-400" },
+  { icon: Plug, label: "APIs & Webhooks", color: "text-teal-600 dark:text-teal-400" },
+  { icon: Code2, label: "React / Next.js", color: "text-cyan-600 dark:text-cyan-400" },
+  { icon: Terminal, label: "Node.js", color: "text-green-600 dark:text-green-400" },
+  { icon: Cpu, label: "Python / FastAPI", color: "text-yellow-600 dark:text-yellow-300" },
+  { icon: Database, label: "PostgreSQL / Supabase", color: "text-indigo-500 dark:text-indigo-400" },
+  { icon: Layers, label: "Docker", color: "text-sky-600 dark:text-sky-300" },
+  { icon: MousePointer2, label: "Cursor AI", color: "text-indigo-500 dark:text-indigo-300" },
+  { icon: Rocket, label: "Google Antigravity", color: "text-red-500 dark:text-red-400" },
+  { icon: Shield, label: "Playwright", color: "text-orange-500 dark:text-orange-400" },
+];
+
+const ENGAGEMENTS = ["Freelance projects", "Remote contracts", "Retainers", "Agency white-label"];
+
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+};
+
 export function About({ onOpenWizard }: AboutProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  // Parallax removed
-
-  function handleMouseMove({
-    currentTarget,
-    clientX,
-    clientY,
-  }: React.MouseEvent) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
-  const scrollToId = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const orbY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const fieldOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3]);
 
   return (
     <section
-      ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-24 transition-colors duration-500"
+      ref={ref}
+      id="top"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16 md:pt-32"
       style={{ backgroundColor: "hsl(var(--hero-bg))" }}
-      onMouseMove={handleMouseMove}
     >
-      {/* Dynamic Background Grid */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* Background: grid, ambient orbs, neural field */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div
-          className="absolute inset-0 bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_100%)] opacity-20"
+          className="absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
           style={{
-            backgroundImage: `linear-gradient(to right, hsl(var(--hero-grid-color)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--hero-grid-color)) 1px, transparent 1px)`,
+            backgroundImage:
+              "linear-gradient(to right, hsl(var(--hero-grid-color)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--hero-grid-color)) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
           }}
         />
-
-        {/* Mouse Follower Spotlight */}
-        <motion.div
-          className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
-          style={{
-            background: useMotionTemplate`
-              radial-gradient(
-                650px circle at ${mouseX}px ${mouseY}px,
-                hsl(var(--accent-glow)),
-                transparent 80%
-              )
-            `,
-          }}
-        />
+        <motion.div style={{ y: orbY }} className="absolute inset-0">
+          <div className="absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-cyan-400/20 blur-[110px] dark:bg-cyan-500/15" />
+          <div className="absolute right-[-6rem] top-1/3 h-[460px] w-[460px] rounded-full bg-blue-500/15 blur-[120px] dark:bg-blue-600/20" />
+          <div className="absolute bottom-[-8rem] left-1/3 h-[380px] w-[380px] rounded-full bg-violet-500/10 blur-[120px] dark:bg-violet-600/15" />
+        </motion.div>
       </div>
+      <motion.div className="absolute inset-0" style={{ opacity: fieldOpacity }}>
+        <NeuralField className="h-full w-full" />
+      </motion.div>
 
-      <div className="container relative z-10 px-4 py-12 mx-auto grid lg:grid-cols-2 gap-12 items-center">
-        {/* Left: Content */}
-        <div className="text-left space-y-6">
+      <div className="container relative z-10 mx-auto grid items-center gap-14 px-4 lg:grid-cols-[1.1fr_0.9fr]">
+        <motion.div
+          className="space-y-7 text-left"
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}
+        >
           <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            onClick={() =>
-              document
-                .getElementById("contact")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-sm font-medium transition-colors cursor-pointer hover:shadow-md"
-            style={{
-              backgroundColor: "hsl(var(--pill-bg))",
-              borderColor: "hsl(var(--pill-border))",
-              color: "hsl(var(--hero-text-primary))",
-            }}
+            variants={item}
+            type="button"
+            onClick={() => scrollToId("contact")}
+            className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <Sparkles className="w-4 h-4 text-cyan-500" />
-            <span>Available for freelance &amp; contract work · Remote</span>
+            <span className="relative flex h-2 w-2" aria-hidden>
+              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Available for freelance &amp; remote contract work
           </motion.button>
 
-          {/* Headline (H1 for primary SEO keyword targeting) */}
+          {/* H1 animates position only, never opacity, so it paints immediately for LCP */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight"
+            initial={{ y: 18 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.8, ease }}
+            className="text-[2.6rem] font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[4.1rem]"
             style={{ color: "hsl(var(--hero-text-primary))" }}
           >
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">
-              AI
-            </span>{" "}
-            &amp; Full-Stack Engineer
-            <span
-              className="block mt-3 text-xl md:text-2xl lg:text-3xl font-semibold"
-              style={{ color: "hsl(var(--hero-text-secondary))" }}
-            >
+            <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 bg-clip-text text-transparent">AI</span>{" "}
+            &amp; <span className="whitespace-nowrap">Full-Stack</span> Engineer
+            <span className="mt-4 block text-xl font-semibold leading-snug tracking-tight sm:text-2xl lg:text-[1.9rem]" style={{ color: "hsl(var(--hero-text-secondary))" }}>
               {profile.subheadline}
             </span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-lg md:text-xl max-w-2xl leading-relaxed"
+            variants={item}
+            className="max-w-2xl text-lg leading-relaxed md:text-xl"
             style={{ color: "hsl(var(--hero-text-secondary))" }}
           >
-            With 7+ years across AI, full-stack development and QA automation, I
-            build and fix{" "}
+            With 7+ years across AI, full-stack development and QA automation, I build and fix{" "}
             <span className="font-semibold" style={{ color: "hsl(var(--hero-text-primary))" }}>
               AI agents, workflow automations, API integrations and full-stack apps
             </span>{" "}
-            for startups, small businesses and agencies, and I test them the way
-            a QA engineer would{" "}
-            <span className="font-semibold" style={{ color: "hsl(var(--hero-text-primary))" }}>
-              before they go live
-            </span>
-            .
+            for startups, small businesses and agencies, and I test them the way a QA engineer would{" "}
+            <span className="font-semibold" style={{ color: "hsl(var(--hero-text-primary))" }}>before they go live</span>.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.8 }}
-            className="flex items-start gap-3 p-4 rounded-xl border border-l-4 bg-muted/20 backdrop-blur-sm"
-            style={{
-              borderColor: "hsl(var(--glass-border))",
-              borderLeftColor: "hsl(var(--primary))",
-            }}
-          >
-            <div className="mt-1">
-              <Sparkles className="w-4 h-4 text-cyan-500" />
-            </div>
-            <p
-              className="text-sm md:text-base italic"
-              style={{ color: "hsl(var(--hero-text-secondary))" }}
-            >
-              "Single owner from idea to launch—designing, coding, and
-              shipping full‑stack, AI-powered products & GenAI systems with QA baked in."
-            </p>
-          </motion.div>
+          <motion.ul variants={item} className="flex flex-wrap gap-2" aria-label="Ways to work together">
+            {ENGAGEMENTS.map((e) => (
+              <li key={e} className="rounded-full border border-foreground/10 bg-background/40 px-3 py-1 text-xs font-medium text-foreground/80 backdrop-blur">
+                {e}
+              </li>
+            ))}
+          </motion.ul>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4"
-          >
-            <Button
-              size="lg"
+          <motion.div variants={item} className="flex flex-col gap-3 sm:flex-row">
+            <motion.button
+              type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => scrollToId("packages")}
-              className="font-bold transition-all shadow-lg hover:shadow-xl hover:scale-105 border-0"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(14,165,233,0.8)] outline-none transition-shadow hover:shadow-[0_14px_36px_-10px_rgba(14,165,233,0.95)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               See fixed-price services
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </motion.button>
+            <motion.button
+              type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               onClick={onOpenWizard}
-              className="transition-colors hover:bg-secondary/50"
-              style={{
-                borderColor: "hsl(var(--pill-border))",
-                color: "hsl(var(--hero-text-primary))",
-              }}
+              className="glass inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              style={{ color: "hsl(var(--hero-text-primary))" }}
             >
-              Start a Risk-Free Pilot
-            </Button>
+              Start a small paid pilot
+            </motion.button>
           </motion.div>
 
-          <p className="text-sm -mt-4" style={{ color: "hsl(var(--hero-text-secondary))" }}>
+          <motion.p variants={item} className="text-sm" style={{ color: "hsl(var(--hero-text-secondary))" }}>
             {profile.availability} ·{" "}
-            <button
-              type="button"
-              onClick={() => scrollToId("projects")}
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("projects");
+              }}
               className="underline underline-offset-4 hover:text-primary"
             >
               see my work
-            </button>
-          </p>
+            </a>
+          </motion.p>
 
-          {/* Mobile-only Tech Stack Display */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="lg:hidden flex flex-wrap gap-2 pt-4"
+            variants={item}
+            className="flex items-start gap-3 rounded-2xl border border-l-4 border-foreground/10 border-l-cyan-500 bg-background/30 p-4 backdrop-blur-sm"
           >
-            {[
-              { icon: Brain, label: "LLMs" },
-              { icon: Code2, label: "React/Next.js" },
-              { icon: Terminal, label: "Node.js" },
-              { icon: Workflow, label: "n8n" },
-              { icon: Search, label: "RAG" },
-              { icon: Shield, label: "QA Auto" },
-            ].map((tech, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium"
-                style={{
-                  backgroundColor: "hsl(var(--pill-bg))",
-                  borderColor: "hsl(var(--pill-border))",
-                  color: "hsl(var(--pill-text))",
-                }}
-              >
-                <tech.icon className="w-3 h-3" />
-                {tech.label}
-              </div>
+            <Sparkles className="mt-1 h-4 w-4 shrink-0 text-cyan-500" aria-hidden />
+            <p className="text-sm italic md:text-base" style={{ color: "hsl(var(--hero-text-secondary))" }}>
+              "Single owner from idea to launch: designing, coding and shipping full-stack, AI-powered products and GenAI systems with QA baked in."
+            </p>
+          </motion.div>
+
+          {/* Tech badges on small screens */}
+          <motion.ul variants={item} className="flex flex-wrap gap-2 pt-1 lg:hidden" aria-label="Main technologies">
+            {TECH.slice(0, 8).map((t) => (
+              <li key={t.label} className="flex items-center gap-1.5 rounded-full border border-foreground/10 bg-background/50 px-3 py-1.5 text-xs font-medium backdrop-blur">
+                <t.icon className={`h-3.5 w-3.5 ${t.color}`} aria-hidden />
+                {t.label}
+              </li>
             ))}
-          </motion.div>
+          </motion.ul>
+        </motion.div>
 
-          <div
-            className="flex items-center gap-6 pt-4 opacity-70 transition-all duration-500 hidden lg:flex"
-            style={{ color: "hsl(var(--hero-text-secondary))" }}
+        {/* Right: technology cluster and agent console */}
+        <div className="relative hidden flex-col items-center justify-center gap-8 lg:flex">
+          <motion.ul
+            className="flex max-w-md flex-wrap justify-center gap-2.5"
+            aria-label="Main technologies"
+            initial="hidden"
+            animate="show"
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.25 } } }}
           >
-            <div className="flex -space-x-3">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="w-8 h-8 rounded-full border flex items-center justify-center text-xs font-bold"
-                  style={{
-                    backgroundColor: "hsl(var(--pill-bg))",
-                    borderColor: "hsl(var(--pill-border))",
-                    color: "hsl(var(--pill-text))",
-                  }}
-                >
-                  {i === 1 && <Code2 className="w-4 h-4" />}
-                  {i === 2 && <Shield className="w-4 h-4" />}
-                  {i === 3 && <Brain className="w-4 h-4" />}
-                </div>
-              ))}
-            </div>
-            <div className="text-sm font-mono">
-              <span
-                className="font-bold"
-                style={{ color: "hsl(var(--hero-text-primary))" }}
+            {TECH.map((t) => (
+              <motion.li
+                key={t.label}
+                variants={{ hidden: { opacity: 0, y: 10, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease } } }}
+                whileHover={{ y: -3, scale: 1.04 }}
+                className="glass flex cursor-default items-center gap-2 rounded-full px-3.5 py-1.5"
               >
-                End-to-End
-              </span>{" "}
-              Engineering
-            </div>
-          </div>
-        </div>
-
-        {/* Right: 3D Tech Visual - Redesigned */}
-        <div className="relative h-full w-full hidden lg:flex flex-col items-center justify-center perspective-1000 z-10">
-          {/* 1. Structured Tech Cluster */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="flex flex-wrap justify-center gap-3 max-w-md mx-auto mb-8"
-          >
-            {[
-              { icon: Brain, label: "LLMs", color: "text-purple-400" },
-              { icon: Bot, label: "AI Agents", color: "text-pink-400" },
-              { icon: Workflow, label: "n8n", color: "text-rose-400" },
-              { icon: Plug, label: "APIs & Webhooks", color: "text-teal-400" },
-              { icon: Search, label: "RAG Systems", color: "text-blue-400" },
-              {
-                icon: Rocket,
-                label: "Google Antigravity",
-                color: "text-red-400",
-              },
-              { icon: Code2, label: "React/Next.js", color: "text-cyan-400" },
-              {
-                icon: MousePointer2,
-                label: "Cursor AI",
-                color: "text-indigo-300",
-              },
-              { icon: Terminal, label: "Node.js", color: "text-green-400" },
-              { icon: Database, label: "PostgreSQL", color: "text-indigo-400" },
-              {
-                icon: Database,
-                label: "MongoDB/Supabase",
-                color: "text-emerald-400",
-              },
-              { icon: Layers, label: "Docker", color: "text-blue-300" },
-              { icon: Shield, label: "Playwright", color: "text-orange-400" },
-              { icon: Cpu, label: "Python", color: "text-yellow-300" },
-            ].map((tech, i) => (
-              <motion.div
-                key={i}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="flex items-center gap-2 px-4 py-2 rounded-full border bg-background/50 backdrop-blur-md shadow-sm transition-colors hover:border-primary/50"
-                style={{
-                  borderColor: "hsl(var(--pill-border))",
-                }}
-              >
-                <tech.icon className={`w-4 h-4 ${tech.color}`} />
-                <span
-                  className="text-xs font-semibold"
-                  style={{ color: "hsl(var(--hero-text-primary))" }}
-                >
-                  {tech.label}
+                <t.icon className={`h-4 w-4 ${t.color}`} aria-hidden />
+                <span className="text-xs font-semibold" style={{ color: "hsl(var(--hero-text-primary))" }}>
+                  {t.label}
                 </span>
-              </motion.div>
+              </motion.li>
             ))}
-          </motion.div>
-
-          {/* 2. AI Console Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, rotateX: 10 }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              rotateX: 0,
-              y: [0, -10, 0], // Gentle float
-            }}
-            transition={{
-              duration: 0.8,
-              type: "spring",
-              y: {
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              },
-            }}
-            className="w-full max-w-[420px] rounded-xl border overflow-hidden shadow-2xl backdrop-blur-xl bg-background/40"
-            style={{
-              borderColor: "hsl(var(--glass-border))",
-              boxShadow: "0 20px 50px -12px rgba(0, 0, 0, 0.5)",
-            }}
-          >
-            {/* Card Header */}
-            <div
-              className="flex items-center px-4 py-3 border-b bg-muted/20"
-              style={{ borderColor: "hsl(var(--glass-border))" }}
-            >
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
-              </div>
-              <div className="ml-auto flex items-center gap-2 opacity-50">
-                <Sparkles className="w-3 h-3" />
-                <span className="text-[10px] font-mono tracking-wider">
-                  AI_AGENT_V2
-                </span>
-              </div>
-            </div>
-
-            {/* Card Body */}
-            <div className="p-6 font-mono text-xs md:text-sm space-y-3 relative">
-              {/* Background Grid inside card for texture */}
-              <div
-                className="absolute inset-0 opacity-[0.03] bg-[size:10px_10px] pointer-events-none"
-                style={{
-                  backgroundImage: `radial-gradient(circle, currentColor 1px, transparent 1px)`,
-                }}
-              />
-
-              <div className="relative z-10 space-y-2">
-                <div className="flex gap-2 text-muted-foreground/60">
-                  <span>$</span>
-                  <span>init_sequence --verbose</span>
-                </div>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1 }}
-                  className="flex gap-2"
-                  style={{ color: "hsl(var(--hero-text-secondary))" }}
-                >
-                  <span className="text-blue-500">ℹ</span>
-                  <span>Loading vectors... [1024 dims]</span>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1.8 }}
-                  className="flex gap-2"
-                  style={{ color: "hsl(var(--hero-text-secondary))" }}
-                >
-                  <span className="text-green-500">✓</span>
-                  <span>Connected to Knowledge Base</span>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 2.5 }}
-                  className="flex gap-2"
-                  style={{ color: "hsl(var(--hero-text-secondary))" }}
-                >
-                  <span className="text-yellow-500">⚠</span>
-                  <span>Optimizing inference latency...</span>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 3.2 }}
-                  className="pt-2 flex gap-2 font-bold"
-                  style={{ color: "hsl(var(--hero-text-primary))" }}
-                >
-                  <span className="text-cyan-500">➜</span>
-                  <span>System Ready. Waiting for prompt</span>
-                  <motion.span
-                    animate={{ opacity: [0, 1, 0] }}
-                    transition={{ duration: 0.8, repeat: Infinity }}
-                    className="w-2 h-4 bg-cyan-500 block"
-                  />
-                </motion.div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Glow Behind */}
-          <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full blur-[120px] -z-10 opacity-40 mix-blend-screen"
-            style={{ backgroundColor: "hsl(var(--accent-glow))" }}
-          />
+          </motion.ul>
+          <AgentTerminal />
+          <div className="absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/20 blur-[100px]" aria-hidden />
         </div>
       </div>
     </section>

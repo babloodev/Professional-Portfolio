@@ -178,7 +178,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[95vw] md:max-w-[1000px] h-[90vh] md:h-[650px] p-0 overflow-hidden bg-background/95 backdrop-blur-xl border-primary/20 flex shadow-2xl">
-        <DialogTitle className="sr-only">Request a risk-free pilot</DialogTitle>
+        <DialogTitle className="sr-only">Request a paid pilot project</DialogTitle>
         <DialogDescription className="sr-only">
           Four steps: how the pilot works, choose a pilot, share details, confirmation.
         </DialogDescription>
@@ -186,7 +186,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
         <div className="hidden md:flex flex-col w-64 bg-secondary/30 p-8 border-r border-border/50 justify-between">
           <div>
             <h3 className="text-xl font-bold text-primary mb-10 tracking-tight">
-              Risk-Free Pilot
+              Paid pilot
             </h3>
             <div className="space-y-8 relative pl-2">
               <div className="absolute left-[19px] top-2 bottom-2 w-0.5 bg-border/50" />
@@ -244,11 +244,11 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                 >
                   <div className="text-center md:text-left space-y-2">
                     <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-600">
-                      Pilot Program Details
+                      How a pilot works
                     </h2>
                     <p className="text-lg text-muted-foreground">
-                      Experience my "Hybrid" expertise before committing to a
-                      full contract.
+                      Start with a small, paid, fixed-price task before you
+                      commit to a larger project or a contract.
                     </p>
                   </div>
 
@@ -278,7 +278,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                   <div className="space-y-4 pt-2">
                     <div className="flex items-center gap-3 text-sm font-medium text-foreground/80">
                       <Shield className="w-5 h-5 text-cyan-500" />
-                      <span>100% Secure & Trust-Based Collaboration</span>
+                      <span>Clear terms, NDA-friendly</span>
                       <div className="h-px flex-1 bg-border/50" />
                     </div>
 
@@ -290,9 +290,8 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                           <span>Data Security & NDA</span>
                         </div>
                         <p className="text-xs text-muted-foreground leading-relaxed">
-                          Your code and IP are safe. I am happy to sign an NDA
-                          before starting. All work is conducted in a secure,
-                          private environment.
+                          I'm happy to sign an NDA before starting, and I work
+                          only with the access you give me.
                         </p>
                       </div>
 
@@ -300,12 +299,12 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                       <div className="bg-blue-500/5 border border-blue-500/10 rounded-xl p-4 space-y-2">
                         <div className="flex items-center gap-2 text-blue-500 font-semibold text-sm">
                           <Check className="w-4 h-4" />
-                          <span>Verify Then Hire</span>
+                          <span>Paid, fixed price, no lock-in</span>
                         </div>
                         <p className="text-xs text-muted-foreground leading-relaxed">
-                          Test my skills with real work first. No long-term
-                          commitment until you are satisfied with the initial
-                          pilot delivery.
+                          You get a written scope and a fixed price before any
+                          work starts. The pilot is paid; after it, you decide
+                          whether to continue. No long-term commitment.
                         </p>
                       </div>
                     </div>
@@ -321,7 +320,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                   exit={{ opacity: 0, y: -10 }}
                   className="max-w-2xl mx-auto space-y-8"
                 >
-                  <h2 className="text-3xl font-bold">Select Your Pilot</h2>
+                  <h2 className="text-3xl font-bold">Choose a pilot</h2>
                   <div className="grid gap-4">
                     {[
                       {
@@ -540,11 +539,11 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                   >
                     <Check className="w-12 h-12 text-white" />
                   </motion.div>
-                  <h2 className="text-4xl font-bold mb-4">Request Sent!</h2>
+                  <h2 className="text-4xl font-bold mb-4">Request sent</h2>
                   <p className="text-lg text-muted-foreground max-w-md mb-8">
-                    Your pilot request has been dispatched to my priority inbox.
-                    I'll review the specs and confirm availability within 24
-                    hours.
+                    I've received your pilot request. I'll review it and reply
+                    with a written scope and a fixed price before any work
+                    starts.
                   </p>
                   <div className="bg-secondary/30 p-4 rounded-xl border border-border/50 max-w-sm w-full mb-8">
                     <div className="flex items-center gap-3 mb-2">
@@ -555,7 +554,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                     </div>
                     <div className="text-xs text-left font-mono text-muted-foreground space-y-1">
                       <p>{`> request_id: ${orderId}`}</p>
-                      <p>{`> priority: HIGH`}</p>
+                      <p>{`> next: scope_and_fixed_quote`}</p>
                       <p>{`> status: QUEUED_FOR_REVIEW`}</p>
                       <p className="text-green-500">{`> notification_sent: TRUE`}</p>
                     </div>
@@ -609,7 +608,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                     </>
                   ) : (
                     <>
-                      Launch Pilot <Send className="w-4 h-4 ml-2" />
+                      Send pilot request <Send className="w-4 h-4 ml-2" />
                     </>
                   )}
                 </Button>

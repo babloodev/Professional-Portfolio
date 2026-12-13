@@ -1,24 +1,23 @@
 import { Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/use-theme";
+import { cn } from "@/lib/utils";
 
-export function ThemeSwitcher() {
+export function ThemeSwitcher({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
+  const dark = theme === "dark";
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="w-10 h-10 rounded-full relative"
+    <button
+      type="button"
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      className={cn(
+        "relative inline-flex h-10 w-10 items-center justify-center rounded-full outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary",
+        className
+      )}
     >
-      <Sun className={`h-[1.5rem] w-[1.5rem] transition-all duration-300 ${
-        theme === 'dark' ? 'scale-0 rotate-[-90deg]' : 'scale-100 rotate-0'
-      } absolute`} />
-      <Moon className={`h-[1.5rem] w-[1.5rem] transition-all duration-300 ${
-        theme === 'dark' ? 'scale-100 rotate-0' : 'scale-0 rotate-90deg'
-      } absolute`} />
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+      <Sun className={cn("absolute h-5 w-5 transition-all duration-300", dark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100")} aria-hidden />
+      <Moon className={cn("absolute h-5 w-5 transition-all duration-300", dark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0")} aria-hidden />
+    </button>
   );
 }

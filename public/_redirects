@@ -3,5 +3,5 @@
 /robots.txt     /robots.txt    200
 /Llms.txt       /llms.txt      301
 
-# SPA fallback
-/*              /index.html    200
+# Unknown paths: real 404 page (no SPA catch-all; see netlify.toml)
+/*              /404.html      404
