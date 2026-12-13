@@ -342,7 +342,7 @@ export function TryBeforeHireWizard({ open, onOpenChange }: WizardProps) {
                       {
                         id: "audit",
                         title: "Code/QA Audit",
-                        desc: "Deep dive into performance & security",
+                        desc: "Review of performance, key flows and access checks",
                         icon: <Search />,
                         color: "text-purple-500",
                         bg: "bg-purple-500/10",

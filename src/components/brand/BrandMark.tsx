@@ -64,8 +64,8 @@ export function BrandMark({ className, animated = true, title }: BrandMarkProps)
 export function BrandLockup({ className, animated = true }: { className?: string; animated?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <BrandMark animated={animated} className="h-8 w-8 shrink-0" />
-      <span className="text-[1.15rem] font-semibold tracking-tight">Babloo</span>
+      <BrandMark animated={animated} className="h-9 w-9 shrink-0" />
+      <span className="brand-wordmark text-[1.2rem] leading-none sm:text-[1.35rem]">Babloo</span>
     </span>
   );
 }

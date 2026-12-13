@@ -54,7 +54,9 @@ a{color:var(--accent2)}.dark a{color:var(--accent)}a:focus-visible,button:focus-
 header{position:sticky;top:12px;z-index:10;margin:12px auto 0;max-width:1040px;padding:0 12px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:18px;color:var(--fg)!important;text-decoration:none}
-.brand svg{width:30px;height:30px}
+.brand svg{width:34px;height:34px}
+@font-face{font-family:"Unbounded Brand";src:url(/fonts/unbounded-800-brand.woff2) format("woff2");font-weight:800;font-display:swap}
+.wordmark{font-family:"Unbounded Brand",system-ui,sans-serif;font-weight:800;font-size:21px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;text-decoration:none}
 .btn-primary{color:#fff!important;background:linear-gradient(90deg,#06b6d4,#2563eb);box-shadow:0 8px 24px -10px rgba(14,165,233,.8)}
 .btn-wa{color:#fff!important;background:#047857}.btn-ghost{color:var(--fg)!important;border:1px solid var(--line);background:var(--card)}
@@ -123,7 +125,7 @@ ${jsonld.map(ld).join("\n")}
 <div class="bg" aria-hidden="true"></div>
 <a href="#main" class="btn btn-ghost" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <header><div class="bar">
-<a class="brand" href="/" aria-label="Babloo, home">${MARK}<span>Babloo</span></a>
+<a class="brand" href="/" aria-label="Babloo, home">${MARK}<span class="wordmark">Babloo</span></a>
 <div class="row" style="align-items:center">
 <a class="btn btn-ghost hide-sm" href="/#projects">All projects</a>
 <a class="btn btn-primary" href="/#contact">Hire me</a>
