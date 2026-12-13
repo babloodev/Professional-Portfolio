@@ -10,9 +10,14 @@ export const WHATSAPP_SERVICES = [
   "Something else",
 ] as const;
 
+// Lower-case only the first letter so acronyms such as "AI" and "API" keep their case.
+function toSentenceMiddle(text: string) {
+  return /^[A-Z]{2}/.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1);
+}
+
 export function buildWhatsAppMessage(service: string, name: string, details: string) {
   const lines = [
-    `Hi Babloo, I found your portfolio and want help with ${service.toLowerCase()}.`,
+    `Hi Babloo, I found your portfolio and want help with ${toSentenceMiddle(service)}.`,
   ];
   if (name.trim()) lines.push(`Name: ${name.trim()}`);
   lines.push(`Project details: ${details.trim()}`);
